@@ -15,3 +15,6 @@ V7 收录 644 个地点，包含街道、广场与运动场。48 栋建筑根据
 - [ArcGIS 地图资料](https://www.arcgis.com/home/item.html?id=c09dcfac919c4b7e9d54e08ab4187114)
 - [Terrain Tiles / USGS NED](https://registry.opendata.aws/terrain-tiles/) 与 [NCFMP / NOAA](https://www.fisheries.noaa.gov/inport/item/49838)
 - [逐栋照片来源](references.html) 含 Wikimedia Commons、Clio 等外部链接。照片版权归各自权利人所有，仓库未打包照片。
+
+## V8 · 可选统计
+仅在官方游戏网址、玩家允许后加载 Google Analytics，以 Cookie 估算玩家人数，分析设备、大致地区、来源、地标、挑战和活跃时长。可在玩法菜单中关闭。拒绝不影响游戏。统计报表未包含在公开仓库内。[Google 数据处理说明](https://policies.google.com/technologies/partner-sites)

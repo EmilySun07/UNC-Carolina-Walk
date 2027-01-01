@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Carolina Walk · UNC Chapel Hill · 7</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Carolina Walk · UNC Chapel Hill · 8</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#84caf9;color:white;font:600 14px system-ui;overflow:hidden}#scene{width:100%;height:100%;position:fixed;cursor:grab}#scene:active{cursor:grabbing}button,.panel,dialog{background:#102a43ed;color:white;border:2px solid #fff9;border-radius:13px;box-shadow:0 4px 0 #10253e55;font:inherit}button{padding:11px 16px;cursor:pointer}button:hover{background:#29618a}header,nav,footer,#tools{display:flex;align-items:center;gap:9px;position:fixed}header{top:22px;left:24px;padding:11px 17px 11px 12px}small{display:block;color:#a3d8ff;letter-spacing:2px;font-size:10px;font-weight:800}strong{font-size:20px}nav{right:24px;top:22px}#count{color:#ffda78}footer{bottom:22px;left:50%;transform:translateX(-50%);padding:10px 15px;white-space:nowrap;font-size:12px}kbd{background:#ecf7ff;color:#133959;padding:3px 6px;border-radius:4px;font:bold 12px monospace;box-shadow:0 2px #83b2d2}#mini{position:fixed;bottom:22px;right:24px;border-radius:50%;border:4px solid white;width:158px;cursor:pointer}#msg{position:fixed;top:18%;left:50%;transform:translateX(-50%);padding:10px 18px;white-space:nowrap;pointer-events:none}dialog{width:min(420px,94vw);padding:20px;max-height:90vh;overflow:auto;touch-action:pan-y}dialog::backdrop{background:#08223a77;backdrop-filter:blur(4px)}#list{display:grid;gap:7px;margin:16px 0;grid-template-columns:1fr 1fr}#list button{text-align:left;font-size:13px;padding:12px 9px;border:1px solid #ffffff40}#list small{letter-spacing:0;margin-top:4px;font-size:12px}#close{float:right;padding:4px 10px}p{font-size:12px;line-height:1.7;color:#bfdef4;margin:6px 0}#tools,#stick{display:none}#tools{right:14px;bottom:25px}#stick{position:fixed;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:#16314d66;border:2px solid #fffa}#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#fffd}
 @media(pointer:coarse),(max-width:690px){#tools,#stick{display:flex}footer{display:none}#mini{width:100px;top:77px;right:12px}nav{top:12px;right:10px}header{top:10px;left:10px;padding:7px;gap:4px}svg{width:32px}strong{font-size:15px}button{padding:10px}small{font-size:9px;letter-spacing:1px}#msg{top:34%;font-size:12px}}
@@ -55,9 +55,24 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <section><label>时间　<output id="hm"></output></label><input id="hour" min="0" max="23.9" step=".1" type="range"><div class="row"><button id="auto"></button><button id="season"></button><button id="coat"></button><button id="audio"></button></div></section>
 <div class="row"><button id="savepic">拍照保存　P</button><button id="route">步行导览　T</button><button id="fullmap">校园全图　G</button></div>
 <h3>校园纪念章 <span id="records"></span></h3><div id="badges"></div>
-<p id="help">WASD 移动，拖动环顾，按住 Shift 加速。X 飞行，空格升高，Shift 下降，X 着陆。V 鸟瞰，C 切换视角，H 隐藏界面。E 互动，Esc 退出室内。全图可切换为自由选点。</p>
+<button hidden id="cwManage">游玩统计</button><p id="help">WASD 移动，拖动环顾，按住 Shift 加速。X 飞行，空格升高，Shift 下降，X 着陆。V 鸟瞰，C 切换视角，H 隐藏界面。E 互动，Esc 退出室内。全图可切换为自由选点。</p>
 <p>公交按地图中的部分线路模拟行驶，不对应实时班次。坡道、停车位、室内和部分街景为游戏化设计。建筑参考 UNC GIS 和公开照片，地形参考 NOAA 托管的 2015 年北卡点云与 USGS NED。地点以地图快照为准。</p></dialog>
-<div id="studyPanel" hidden><div id="studyName"></div><button id="reveal">J　揭晓</button><button id="nextStudy">N　下一栋</button><button id="exitStudy">退出</button></div><script>
+<div id="studyPanel" hidden><div id="studyName"></div><button id="reveal">J　揭晓</button><button id="nextStudy">N　下一栋</button><button id="exitStudy">退出</button></div><style>
+#cwConsent{max-width:min(420px,92vw);width:auto;background:#102e46;color:#fff;padding:22px;border:1px solid #90c9ed;border-radius:14px;font:15px/1.65 system-ui;max-height:88dvh;overflow:auto}
+#cwConsent *{touch-action:pan-y}
+#cwConsent h2{font-size:21px;margin:0}
+#cwConsent p{margin:10px 0;color:#e0effa}
+#cwConsent a{color:#afe0ff}
+#cwConsent div{display:flex;gap:10px;margin-top:16px}
+#cwConsent button,#cwManage{background:#214a68;color:white;border:1px solid #9fcce9;padding:10px;flex:1;font:600 15px system-ui;border-radius:7px}
+#cwManage[hidden]{display:none}
+</style>
+<dialog id="cwConsent" aria-labelledby="cwTitle"><h2 id="cwTitle">允许统计游玩吗？</h2>
+<p>帮助我们了解大家喜欢哪些玩法。允许后，Google Analytics 会通过 Cookie 估算访客人数，并处理设备信息、大致地区、访问来源、游玩时长、游戏地标和挑战进度。</p>
+<p>统计用于改进游戏，不用于广告。拒绝也能玩全部内容。可随时在「玩法 → 游玩统计」更改，关闭后停止后续统计。</p>
+<a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" target="_blank" rel="noopener noreferrer">了解 Google 如何处理数据 ↗</a>
+<div><button id="cwNo" autofocus>不允许</button><button id="cwYes">允许</button></div></dialog>
+<script>
 const $=id=>document.getElementById(id), canvas=$('scene'),g=canvas.getContext('webgl2',{antialias:true,alpha:false});
 if(!g){alert('请用支持 WebGL 2 的浏览器打开，并启用硬件加速。');throw Error()}
 const vs=`#version 300 es
@@ -1425,7 +1440,7 @@ try{got=new Set(JSON.parse(localStorage.uncCarolina3||'[]'))}catch{}
 function tell(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,2500)}
 function score(){$('count').textContent='★ '+got.size+' / '+sites.length;try{localStorage.uncCarolina3=JSON.stringify([...got])}catch{}}
 score()
-function travel(i){if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();tell(name+' · 走近星星打卡')}
+function travel(i){if(menu.open)stats.play("campus_teleport",{landmark:sites[i][0]});if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();tell(name+' · 走近星星打卡')}
 const menu=$('menu')
 function openMap(big=false){if(zone)leave();charging=false;if(menu.open){menu.close();return}
 $('search').value='';$('atlas').hidden=big!==true;
@@ -1497,14 +1512,14 @@ const tour=[['Old Well',WX+.92,WZ+3],['South Building',3.73,14],['从南楼西�
 let stage=-1,photo=false,studyID=null
 function startTour(){
 if(stage!==-1){stage=-1;$('guide').hidden=true;$('route').textContent='校园导览';return}
-travel(0);stage=0;$('guide').hidden=false;$('route').textContent='结束导览'}
+travel(0);stage=0;stats.play('tour_start');$('guide').hidden=false;$('route').textContent='结束导览'}
 $('route').onclick=startTour
 function guide(){
 if(stage<0)return
 let [target,U,V]=tour[stage],r=hypot(U-x,V-z)
 if(r<(stage===0||stage===1||stage===5||stage===6||stage===9?1.6:3)&&!air){
 stage++
-if(stage===tour.length){startTour();tell('已完成老井至钟楼的步行导览');return}
+if(stage===tour.length){stats.event('tour_complete');startTour();tell('已完成老井至钟楼的步行导览');return}
 return}
 $('arrow').style.transform='rotate('+(Math.atan2(U-x,z-V)-a)+'rad)'
 $('direction').textContent=target+' · '+Math.round(r)+' m'}
@@ -1640,7 +1655,7 @@ function store(){try{localStorage.carolinaStory=JSON.stringify(save)}catch{}}
 let zone='',back=null,ride=false,soar=false,height=0,takeShot=false,activity='',charge=0,charging=false,ball=null,bookFound=new Set(),won=0,fast=0,fx=[],paused=false
 const clamp=(v,l,h)=>max(l,min(h,v)),seasons=['盛夏','春日','深秋','初雪'],coats=[0x509bd8,0x233956,0xc05241,0x428877,0x864b8d]
 const marks=['老井的水','阁楼藏书','三分命中','穿过门柱','暮色钟声','云端拍照']
-function earn(i){if(save.stamp.includes(i))return false;save.stamp.push(i);store();tell('获得纪念章 · '+marks[i]);return true}
+function earn(i){if(save.stamp.includes(i))return false;save.stamp.push(i);stats.event('unlock_achievement',{achievement_id:['water','books','basket','football','bell','photo'][i]});if(save.stamp.length===6)stats.event('all_badges');store();tell('获得纪念章 · '+marks[i]);return true}
 function phase(t){
 if(save.auto&&!zone)save.hour=(save.hour+t/28)%24
 const hr=save.hour,alt=sin((hr-6)*PI/12),night=clamp(.48-alt*2.15,0,1),dusk=clamp(1-abs(alt-.08)*2.75,0,1)
@@ -1791,7 +1806,7 @@ if(zone===type)return
 if(zone)leave()
 if(stage>=0)startTour()
 back={x,z,a,p,first,dist}
-zone=type;createRoom(type);x=0;z=type==='gym'?-5.4:15.8;y=vy=0;first=true;a=0;p=type==='gym'?-.155:.02;air=soar=ride=false
+zone=type;createRoom(type);stats.play(type==='gym'?'basketball_enter':'library_enter');x=0;z=type==='gym'?-5.4:15.8;y=vy=0;first=true;a=0;p=type==='gym'?-.155:.02;air=soar=ride=false
 bookFound.clear();resetShot();keys={};document.body.classList.add('inside')
 tell(type==='gym'?'Dean Dome · 按住空格蓄力，松开投篮':'Wilson · 靠近三本发光的书，按 E 收集')}
 function leave(){
@@ -1825,7 +1840,7 @@ let power=1+(charge-.66)*(hoop?.66:1.1)
 let vy=((H+(hoop?0:2.6)-Y)+.5*gravity*T*T)/T
 ball={mode,X:x,Z:z,Y,dx:sin(a)*D/T*power,dz:-cos(a)*D/T*power,dy:vy*power,time:0,U,V,H,score:false,settled:false}
 trail=[];charge=0;sound('ball')}
-function record(win,basket){
+function record(win,basket){stats.event(basket?'basketball_shot':'football_kick',{result:win?'score':'miss'});if(win)stats.event(basket?'basketball_score':'football_score');
 if(win){streak++;if(basket){save.hoops++;earn(2)}else{save.kicks++;earn(3)}
 save.best=max(save.best,streak);store();sound('swish');tell((basket?'空心入网':'射门得分')+' · 连中 '+streak+' 次')}
 else{streak=0;tell('差一点！按 Q 自动对准，再试一次')}}
@@ -1903,10 +1918,10 @@ box(o.x+t*o.u,o.y+t*o.h-4.7*t*t,o.z+t*o.v,.068,.095,.068,o.c,t*5)}
 }
 function interact(){
 if(!activity)return
-if(activity==='drink'){fast=35;earn(0);sound('water')
+if(activity==='drink'){stats.play('well_drink');fast=35;earn(0);sound('water')
 for(let j=0;j<46;j++)fx.push({x:WX,y:1.4,z:WZ,u:2*Math.random()-1,h:1+Math.random()*2.9,v:2*Math.random()-1,t:performance.now(),c:0x91e5ff})}
-else if(activity==='bell'){sound('bell');if(save.hour>16.9||save.hour<6.5)earn(4);else tell('钟声响起 · 傍晚再来可获得纪念章')}
-else if(activity.startsWith('book')){bookFound.add(Number(activity.slice(4)));if(bookFound.size===3){earn(1);tell('三册已集齐 · 按 E 回到校园')}else tell('找到藏书 · '+bookFound.size+' / 3')}
+else if(activity==='bell'){stats.play('ring_bell');sound('bell');if(save.hour>16.9||save.hour<6.5)earn(4);else tell('钟声响起 · 傍晚再来可获得纪念章')}
+else if(activity.startsWith('book')){bookFound.add(Number(activity.slice(4)));if(bookFound.size===3){stats.play('library_complete');earn(1);tell('三册已集齐 · 按 E 回到校园')}else tell('找到藏书 · '+bookFound.size+' / 3')}
 else if(activity==='leave')leave()
 else if(activity==='aim')aim()
 else enter(activity)}
@@ -1915,10 +1930,10 @@ if(zone)leave()
 if(air)fly()
 if(kind==='ride'){
 if(soar)landPlayer()
-ride=!ride;first=false;tell(ride?'骑行 · Shift 加速，B 下车':'已下车')}
+ride=!ride;if(ride)stats.play('bike_start');first=false;tell(ride?'骑行 · Shift 加速，B 下车':'已下车')}
 if(kind==='sky'){
 if(soar){landPlayer();return}
-ride=false;soar=true;height=altitude(x,z)+12;first=true;p=.24;y=vy=0
+ride=false;soar=true;stats.play('flight_start');height=altitude(x,z)+12;first=true;p=.24;y=vy=0
 tell('自由飞行 · 空格升高，Shift 下降，X 着陆')}}
 function landPlayer(){
 soar=false;first=false;p=.105;vy=y=0
@@ -1952,18 +1967,18 @@ $('hour').oninput=e=>{save.hour=+e.target.value;phase(0);$('hm').textContent=$('
 for(let id of ['auto','audio','coat','season'])$(id).onclick=()=>{save[id]=id==='coat'?(save.coat+1)%5:id==='season'?(save.season+1)%4:!save[id];store();board()}
 $('choices').onclick=e=>{
 let k=e.target.closest('button')?.dataset.do;if(!k)return;book.close()
-if(k==='study')return study();if(k==='varsity'||k==='pitview')return viewPoint(k)
+if(k==='study'){stats.play();return study()};if(k==='varsity'||k==='pitview')return viewPoint(k)
 if(k==='ride'||k==='sky')return transport(k)
 if(k==='pin'){if(zone||soar||air)return tell('请在室外地面收藏');save.home=[x,z,a,p];store();return tell('已收藏当前位置')}
 if(k==='home'){if(!save.home)return tell('还没有收藏地点');return goGround(...save.home)}
-if(k==='kick'){travel(8);x=45;z=638;a=PI/2+fieldAngle;aim()}
+if(k==='kick'){stats.play('stadium_enter');travel(8);x=45;z=638;a=PI/2+fieldAngle;aim()}
 else if(k==='bellview'||k==='lotview')viewPoint(k)
 else if(k==='town')travel(9)
 else{travel(k==='gym'?10:6);enter(k)}}
 $('fullmap').onclick=()=>{book.close();openMap(true)}
 $('route').onclick=()=>{book.close();startTour()}
 $('savepic').onclick=()=>{book.close();takeShot=true}
-function capture(){
+function capture(){stats.play('game_photo');
 let link=document.createElement('a');link.download='Carolina-'+Date.now()+'.png';link.href=canvas.toDataURL('image/png');link.click();takeShot=false
 if(air||soar)earn(5);else tell('照片已生成')}
 let chooseFree=false
@@ -1998,9 +2013,11 @@ $('view').onclick=()=>{if(!soar)view()}
 
 let last=performance.now(),walk=0
 function frame(time){
-if(document.hidden||menu.open||book.open){last=time;requestAnimationFrame(frame);return}let dt=min(.055,(time-last)/1000);last=time
+stats.tick(false)
+if(document.hidden||menu.open||book.open||$("cwConsent").open){last=time;requestAnimationFrame(frame);return}let dt=min(.055,(time-last)/1000);last=time
 fast=max(0,fast-dt);phase(dt)
 let u=joy[0]+(keys.KeyD||0)-(keys.KeyA||0),v=joy[1]+(keys.KeyW||0)-(keys.KeyS||0)+(keys.ArrowUp||0)-(keys.ArrowDown||0)
+if(u||v)stats.play()
 a+=dt*2*((keys.ArrowRight||0)-(keys.ArrowLeft||0))
 let S=sin(a),C=cos(a),speed=dt*(air?100:soar?27:ride?keys.ShiftLeft?15:9.7:zone?4.65:keys.ShiftLeft?11.4:fast>0?9.1:5.1)/max(1,hypot(u,v))
 let X=clamp(x+(u*C+v*S)*speed,-1880,1880),Z=clamp(z+(u*S-v*C)*speed,-1650,2450)
@@ -2014,7 +2031,7 @@ if(!zone)sites.forEach(([name,cn,U,V],i)=>{
 let r=hypot(x-U,z-V)
 if(r<near){near=r;title=name}
 if(r>35||got.has(i)||photo||air||soar||takeShot)return
-if(!air&&r<1.65){got.add(i);score();tell(got.size===sites.length?'★ 你已集齐全部校园星星！':'★ 已打卡 · '+name);return}
+if(!air&&r<1.65){got.add(i);stats.event('campus_star',{landmark:sites[i][0]});score();tell(got.size===sites.length?'★ 你已集齐全部校园星星！':'★ 已打卡 · '+name);return}
 let h=altitude(U,V)+(i===5?.77:i===0?1.94:1.7)+.15*sin(time*.003),angle=time*.003
 for(let [j,row] of ['0001000','0011100','1111111','0111110','0011100','0110110','0100010'].entries())for(let k=0;k<7;k++)if(row[k]==1)box(U+(k-3)*.16*cos(angle),h-j*.16,V-(k-3)*.16*sin(angle),.163,.165,.24,j<3?0xffe258:0xffb61b,angle)
 })
@@ -2054,11 +2071,11 @@ let studyIndex=-1
 function endStudy(){
 studyID=null;$('studyPanel').hidden=true;photo=false;document.body.classList.remove('photo')
 }
-function revealStudy(){
+function revealStudy(){if(studyID!==null)stats.play('quiz_reveal');
 if(studyID===null)return
 $('studyName').textContent=sites[studyID][0]+' · '+studies[studyID][2];$('reveal').hidden=true}
 function study(i=studyOrder[studyIndex===-1?Math.floor(Math.random()*studyOrder.length):(studyIndex+1)%studyOrder.length]){
-let {X,Z,A,H,W}=lookouts[i]
+let {X,Z,A,H,W}=lookouts[i];stats.event('quiz_round',{landmark:sites[i][0]});
 travel(i)
 let chosen=null,best=-1e6,D=max(19,min(40,max(H*1.6,W*.8)))
 for(let j of [0,.16,-.16,.32,-.32,.52,-.52,.7,-.7,.93,-.93])for(let k=D;k>5;k-=2){
@@ -2099,6 +2116,79 @@ clearTimeout(timer);$('msg').hidden=true
 $('nextStudy').onclick=()=>study()
 $('reveal').onclick=revealStudy
 $('exitStudy').onclick=endStudy
+
+const stats=(()=>{
+ const inert={play(){},event(){},tick(){}}
+ if(typeof location==='undefined'||location.origin!=='https://emilysun07.github.io'||!/^\/UNC-Carolina-Walk\/(index\.html)?$/.test(location.pathname))return inert
+ const id='G-QZW6S782BE',pref='cw_stats_v1',panel=$('cwConsent'),manage=$('cwManage')
+ if(!/^G-[A-Z0-9]{7,}$/.test(id))return inert
+ let enabled=false,started=false,lastInput=-Infinity,prev=null,ms=0,lastFlush=0
+ const now=()=>performance.now()
+ function tag(){window.dataLayer.push(arguments)}
+ function event(name,params={}){if(enabled&&started)tag('event',name,{...params,send_to:id})}
+ function flush(){if(ms>=1){event('play_time',{value:Math.floor(ms)/1000,play_seconds:Math.floor(ms)/1000});ms%=1}lastFlush=now()}
+ function tick(input=false){
+  if(!enabled||!started)return
+  const t=now()
+  if(document.hidden||!document.hasFocus()||menu.open||book.open||panel.open){pause();return}
+  if(prev!==null)ms+=Math.max(0,Math.min(t,lastInput+60000)-prev)
+  prev=t
+  if(input)lastInput=t
+  if(t-lastFlush>=30000)flush()
+ }
+ function pause(){if(enabled&&started&&prev!==null){ms+=Math.max(0,Math.min(now(),lastInput+60000)-prev);prev=null;lastInput=-Infinity;flush()}}
+ function play(name,params){
+  if(!enabled||panel.open||document.hidden)return
+  if(!started){started=true;lastFlush=now();event('play_start')}
+  tick(true)
+  if(name)event(name,params)
+ }
+ function enable(){
+  if(enabled)return
+  enabled=true
+  window.dataLayer=window.dataLayer||[]
+  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+  tag('js',new Date())
+  const url=new URL('https://emilysun07.github.io/UNC-Carolina-Walk/')
+  if(new URLSearchParams(location.search).get('utm_source')==='xiaohongshu')url.search='utm_source=xiaohongshu&utm_medium=social&utm_campaign=launch'
+  let ref=''
+  try{ref=new URL(document.referrer).origin+'/'}catch{}
+  tag('config',id,{page_location:url.href,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'cwgame',cookie_domain:'none',cookie_expires:7776000})
+  const script=document.createElement('script')
+  script.async=true;script.referrerPolicy='origin';script.src='https://www.googletagmanager.com/gtag/js?id='+id
+  document.head.appendChild(script)
+ }
+ function apply(ok){
+  if(!ok&&enabled){
+   enabled=false;window['ga-disable-'+id]=true
+   for(const c of document.cookie.split(';')){const k=c.trim().split('=')[0];if(/^cwgame[_a-zA-Z0-9-]*$/.test(k))document.cookie=k+'=;path=/;max-age=0'}
+  }
+  if(ok&&!enabled){if(window['ga-disable-'+id])location.reload();else enable()}
+  manage.textContent='游玩统计 · '+(ok?'已允许':'已关闭')
+ }
+ function choose(ok){
+  try{localStorage.setItem(pref,ok?'yes':'no')}catch{}
+  apply(ok);panel.close()
+ }
+ $('cwYes').onclick=()=>choose(true);$('cwNo').onclick=()=>choose(false)
+ panel.oncancel=e=>{e.preventDefault();choose(false)}
+ manage.hidden=false;manage.onclick=()=>panel.showModal()
+ addEventListener('storage',e=>{if(e.key===pref&&e.newValue!=='yes')apply(false)})
+ addEventListener('blur',pause);addEventListener('pagehide',pause)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ addEventListener('keydown',e=>{
+  if(panel.open){e.stopImmediatePropagation();return}
+  if(e.isTrusted&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!book.open&&!menu.open&&/^(Key[WASDBXVNCETQJ]|Space|Arrow(Up|Down|Left|Right))$/.test(e.code))play()
+ },true)
+ addEventListener('pointerdown',e=>{if(e.isTrusted&&e.target.closest('#scene,#stick,#tools,#action,#studyPanel'))play()},true)
+ addEventListener('pointermove',e=>{if(enabled&&e.isTrusted&&e.buttons&&e.target===canvas)play()},true)
+ let saved
+ try{saved=localStorage.getItem(pref)}catch{}
+ if(saved==='yes'||saved==='no')apply(saved==='yes')
+ else if(navigator.globalPrivacyControl)apply(false)
+ else panel.showModal()
+ return {event,play,tick}
+})()
 
 function arrival(){let k=location.hash.slice(1);if(/^study-[0-9]+$/.test(k)&&lookouts[+k.slice(6)])return study(+k.slice(6));if(['bellview','lotview','pitview','varsity'].includes(k))return viewPoint(k);let m=location.hash.match(/^#site-(\d+)$/);if(m&&+m[1]<sites.length)travel(+m[1])}
 addEventListener('hashchange',arrival)
