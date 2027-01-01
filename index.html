@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Carolina Walk · UNC Chapel Hill · 8</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Carolina Walk · UNC Chapel Hill · 9</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#84caf9;color:white;font:600 14px system-ui;overflow:hidden}#scene{width:100%;height:100%;position:fixed;cursor:grab}#scene:active{cursor:grabbing}button,.panel,dialog{background:#102a43ed;color:white;border:2px solid #fff9;border-radius:13px;box-shadow:0 4px 0 #10253e55;font:inherit}button{padding:11px 16px;cursor:pointer}button:hover{background:#29618a}header,nav,footer,#tools{display:flex;align-items:center;gap:9px;position:fixed}header{top:22px;left:24px;padding:11px 17px 11px 12px}small{display:block;color:#a3d8ff;letter-spacing:2px;font-size:10px;font-weight:800}strong{font-size:20px}nav{right:24px;top:22px}#count{color:#ffda78}footer{bottom:22px;left:50%;transform:translateX(-50%);padding:10px 15px;white-space:nowrap;font-size:12px}kbd{background:#ecf7ff;color:#133959;padding:3px 6px;border-radius:4px;font:bold 12px monospace;box-shadow:0 2px #83b2d2}#mini{position:fixed;bottom:22px;right:24px;border-radius:50%;border:4px solid white;width:158px;cursor:pointer}#msg{position:fixed;top:18%;left:50%;transform:translateX(-50%);padding:10px 18px;white-space:nowrap;pointer-events:none}dialog{width:min(420px,94vw);padding:20px;max-height:90vh;overflow:auto;touch-action:pan-y}dialog::backdrop{background:#08223a77;backdrop-filter:blur(4px)}#list{display:grid;gap:7px;margin:16px 0;grid-template-columns:1fr 1fr}#list button{text-align:left;font-size:13px;padding:12px 9px;border:1px solid #ffffff40}#list small{letter-spacing:0;margin-top:4px;font-size:12px}#close{float:right;padding:4px 10px}p{font-size:12px;line-height:1.7;color:#bfdef4;margin:6px 0}#tools,#stick{display:none}#tools{right:14px;bottom:25px}#stick{position:fixed;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:#16314d66;border:2px solid #fffa}#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#fffd}
 @media(pointer:coarse),(max-width:690px){#tools,#stick{display:flex}footer{display:none}#mini{width:100px;top:77px;right:12px}nav{top:12px;right:10px}header{top:10px;left:10px;padding:7px;gap:4px}svg{width:32px}strong{font-size:15px}button{padding:10px}small{font-size:9px;letter-spacing:1px}#msg{top:34%;font-size:12px}}
@@ -40,7 +40,7 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <div id="guide" hidden class="panel"><span id="arrow">↑</span> <span id="direction"></span></div><nav><button id="more">玩法 · I　<span id="clock"></span></button><button id="travel"><span id="count"></span>　地标传送 ↗</button></nav>
 <canvas id="mini" width="360" height="360" class="panel"></canvas>
 <footer class="panel"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move　⤧ Look　<kbd>Space</kbd> Jump　<kbd>C</kbd> Camera　<kbd>V</kbd> Aerial　<kbd>G</kbd> Map　<kbd>M</kbd> Search</footer>
-<div id="stick"><div id="nub"></div></div><div id="tools"><button id="view">视角</button><button id="fly">鸟瞰</button><button id="down">↓</button><button id="jump">空格</button></div>
+<div id="stick"><div id="nub"></div></div><div id="tools"><button id="view">视角</button><button id="fly">鸟瞰</button><button id="down">加速</button><button id="jump">跳跃</button></div>
 <div class="panel" id="msg" hidden></div>
 <dialog id="menu"><button id="close">×</button><small>CAROLINA WALK</small><strong>Campus Map</strong><p id="progress"></p><canvas id="atlas" width="510" height="585"></canvas><button id="free">就近地标</button><button id="zoom">切换地图比例</button><select id="category"><option value="all">全部地点</option><option value="near">离我最近</option><option value="campus">地标和建筑</option><option value="town">商店餐饮</option><option value="bus">公交车站</option><option value="todo">还没去过</option></select><input id="search" placeholder="查找建筑 / Search campus" autocomplete="off"><div id="list"></div><p>点击地标传送，走近金色星星即可打卡。G 打开全图，点地图传送至附近地点。R 返回老井，L 切换鸟瞰地名，H 隐藏界面，T 步行导览，F 全屏，Esc 关闭。</p><p>非官方创作 · 楼高和外观经过简化，商店与站名以地图快照为准<br>建筑高度参考 <a href="https://www.arcgis.com/home/item.html?id=c09dcfac919c4b7e9d54e08ab4187114" target="_blank">UNC GIS</a> · 高程 · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">Mapzen Terrain Tiles</a> · USGS NED · <a href="https://www.fisheries.noaa.gov/inport/item/49838" target="_blank">NCFMP 2015 / NOAA</a><br>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · ODbL 1.0</p><button id="reset">重新收集</button></dialog>
 <button id="action" hidden></button><button id="exitRoom" hidden>离开室内 ↗</button>
@@ -49,7 +49,7 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <div id="choices">
 <button data-do="gym">Dean Dome<small>自由投篮</small></button><button data-do="kick">Kenan Stadium<small>橄榄球射门</small></button>
 <button data-do="library">Wilson Library<small>寻找三本藏书</small></button><button data-do="town">Franklin Street<small>沿街散步</small></button>
-<button data-do="bellview">Bell Tower<small>钟楼与林荫道</small></button><button data-do="lotview">Stadium Drive<small>钟楼旁露天停车区</small></button><button data-do="pitview">The Pit<small>Lenoir 餐厅正面</small></button><button data-do="varsity">Varsity<small>剧院街景</small></button><button data-do="study">看建筑猜地点　N<small>J 揭晓 · Esc 离开</small></button><button data-do="ride">自行车　B</button><button data-do="sky">自由飞行　X</button>
+<button data-do="bellview">Bell Tower<small>钟楼与林荫道</small></button><button data-do="lotview">Stadium Drive<small>钟楼旁露天停车区</small></button><button data-do="pitview">The Pit<small>Lenoir 餐厅正面</small></button><button data-do="varsity">Varsity<small>剧院街景</small></button><button data-do="study">看建筑猜地点　N<small>1–3 作答 · J 揭晓 · Esc 离开</small></button><button data-do="ride">自行车　B</button><button data-do="sky">自由飞行　X</button>
 <button data-do="pin">收藏此处</button><button data-do="home">回到收藏点</button>
 </div>
 <section><label>时间　<output id="hm"></output></label><input id="hour" min="0" max="23.9" step=".1" type="range"><div class="row"><button id="auto"></button><button id="season"></button><button id="coat"></button><button id="audio"></button></div></section>
@@ -57,7 +57,7 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <h3>校园纪念章 <span id="records"></span></h3><div id="badges"></div>
 <button hidden id="cwManage">游玩统计</button><p id="help">WASD 移动，拖动环顾，按住 Shift 加速。X 飞行，空格升高，Shift 下降，X 着陆。V 鸟瞰，C 切换视角，H 隐藏界面。E 互动，Esc 退出室内。全图可切换为自由选点。</p>
 <p>公交按地图中的部分线路模拟行驶，不对应实时班次。坡道、停车位、室内和部分街景为游戏化设计。建筑参考 UNC GIS 和公开照片，地形参考 NOAA 托管的 2015 年北卡点云与 USGS NED。地点以地图快照为准。</p></dialog>
-<div id="studyPanel" hidden><div id="studyName"></div><button id="reveal">J　揭晓</button><button id="nextStudy">N　下一栋</button><button id="exitStudy">退出</button></div><style>
+<div id="studyPanel" hidden><div id="studyName"></div><div id="answers" hidden><button id="option0"></button><button id="option1"></button><button id="option2"></button></div><div id="story" hidden></div><button id="reveal">J　揭晓</button><button id="nextStudy">N　下一栋</button><button id="exitStudy">退出</button></div><style>
 #cwConsent{max-width:min(420px,92vw);width:auto;background:#102e46;color:#fff;padding:22px;border:1px solid #90c9ed;border-radius:14px;font:15px/1.65 system-ui;max-height:88dvh;overflow:auto}
 #cwConsent *{touch-action:pan-y}
 #cwConsent h2{font-size:21px;margin:0}
@@ -72,16 +72,85 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <p>统计用于改进游戏，不用于广告。拒绝也能玩全部内容。可随时在「玩法 → 游玩统计」更改，关闭后停止后续统计。</p>
 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" target="_blank" rel="noopener noreferrer">了解 Google 如何处理数据 ↗</a>
 <div><button id="cwNo" autofocus>不允许</button><button id="cwYes">允许</button></div></dialog>
+<style>
+#tools button[hidden],#answers[hidden],#story[hidden]{display:none}
+#story{margin:9px 0 0;color:#c4e2f4;font-size:13px}
+#studyPanel{width:min(680px,94vw);max-width:none;padding:12px 16px 8px;background:#0d293eee;border:1px solid #a6d8ff88;box-shadow:0 4px 18px #081e3044;bottom:max(14px,env(safe-area-inset-bottom));max-height:48dvh;overflow:auto;touch-action:pan-y}
+#studyPanel *{touch-action:pan-y}
+#studyName{font-size:15px;line-height:1.4}
+#answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+#studyPanel button{font:600 13px system-ui;border-radius:7px;box-shadow:none;background:#214562;border:1px solid #92c1e368;min-height:38px}
+#answers button{margin:0;min-height:48px;padding:6px;overflow-wrap:anywhere;background:#e1f2ff;color:#11304a}
+#studyPanel button:hover,#studyPanel button:focus-visible{background:#93d2ff;color:#08233b}
+#studyPanel #exitStudy{background:transparent;color:#d5e4ef}
+#studyPanel #nextStudy{background:#4178a3}
+#studyPanel #nextStudy:hover{color:white}
+#tools,#stick,#jump,#down{-webkit-touch-callout:none;-webkit-user-select:none}
+#tools button:active,#tools button.pressed{background:#c1e6ff;color:#102840}
+#menu p,#menu small,#menu strong,#menu #list *{touch-action:pan-y}
+#menu input,#menu select{font-size:16px}
+#reset{margin-top:12px}
+#msg{pointer-events:none}
+@media(pointer:coarse),(max-width:690px){
+:root{--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--b:max(24px,env(safe-area-inset-bottom));--t:max(10px,env(safe-area-inset-top))}
+#tools{display:grid;grid-template-columns:repeat(2,60px);gap:7px;right:var(--r);bottom:var(--b);align-items:end}
+#tools button{margin:0;font:700 14px system-ui;white-space:nowrap;min-height:47px;padding:0;background:#102e47ed;border:1px solid #a5d4f7aa;border-radius:12px;box-shadow:0 3px 0 #061b2c80}
+#tools #jump{color:#0c2b46;background:#a9dbff}
+#tools #jump:active{background:#fff}
+#tools #view{grid-column:1;grid-row:1}
+#tools #fly{grid-column:2;grid-row:1}
+#tools #down{grid-column:1;grid-row:2}
+#tools #jump{grid-column:2;grid-row:2}
+#stick{left:var(--l);bottom:var(--b);width:108px;height:108px;border:1px solid #def3ffc9;background:radial-gradient(circle,#27466250 36%,#102739aa);box-shadow:inset 0 0 0 8px #102c4733}
+#nub{top:calc(50% - 21px);left:calc(50% - 21px);width:42px;height:42px;background:#d6edffed;box-shadow:0 3px 7px #0b25405c}
+header.panel,nav{top:var(--t);height:48px}
+header.panel{left:var(--l);padding:5px 9px;max-width:calc(100vw - 176px - var(--l) - var(--r));gap:6px;overflow:hidden}
+header.panel div{min-width:0}header.panel svg{width:29px;flex-shrink:0}
+header.panel small{font:700 9px system-ui;letter-spacing:1px;white-space:nowrap}
+header.panel strong{max-width:100%;font-size:14px}
+nav{right:var(--r);gap:6px}
+nav button{height:48px;min-width:65px;font-size:13px;line-height:17px;padding:4px 8px}
+nav span{display:block;font-size:10px;color:#bee2ff;white-space:nowrap}
+nav #count{color:#ffe19a}
+#mini{width:clamp(72px,21vw,94px);top:calc(var(--t) + 60px);bottom:auto;right:var(--r);border-width:2px}
+#exitRoom{top:calc(var(--t) + 58px);right:var(--r);padding:10px;font-size:13px}
+#action,#power{bottom:calc(var(--b) + 124px);font-size:13px;max-width:95vw;min-height:41px;padding:9px 12px;text-align:center}
+#power{bottom:calc(var(--b) + 174px);min-width:0;width:min(300px,90vw);border:1px solid #ffffff55;border-radius:10px;font-size:12px}
+#msg{top:31%;font-size:13px;width:max-content;max-width:85vw;text-align:center}
+#guide{top:calc(var(--t) + 61px);left:var(--l);transform:none;max-width:calc(100vw - 145px);padding:8px;font-size:12px;white-space:normal}
+#book,#menu{padding:15px;max-height:90dvh}
+#book button,#menu button{min-height:42px}
+#cwConsent{padding:16px;font-size:14px}
+#studyPanel{padding:9px;bottom:var(--b)}
+#studyPanel button{margin:5px 2px 0;padding:6px 10px;font-size:12px;min-height:40px}
+#answers button{padding:4px 3px;margin:0;min-height:52px}
+#studyName{font-size:13px}
+#answers{margin-top:6px;gap:5px}
+.osm{bottom:3px;right:var(--r);font-size:10px}
+@media(max-width:375px){header.panel svg{display:none}nav button{min-width:54px;padding:3px 6px}header.panel{max-width:calc(100vw - 168px)}}
+@media(max-height:530px) and (min-width:550px){
+#action{bottom:calc(var(--b) + 2px);max-width:44vw;white-space:normal}
+#power{bottom:calc(var(--b) + 54px);width:min(260px,42vw)}
+#msg{top:22%;max-width:50vw}
+#mini{width:72px}
+#studyPanel{bottom:10px;width:min(640px,86vw);padding:6px 10px}
+#answers button{min-height:40px}
+#studyPanel>button{min-height:34px}
+#cwConsent{width:min(590px,90vw);max-width:none;padding:14px;line-height:1.4}
+}
+}
+@media(min-width:691px) and (max-width:930px){footer.panel{display:none}}
+</style>
 <script>
 const $=id=>document.getElementById(id), canvas=$('scene'),g=canvas.getContext('webgl2',{antialias:true,alpha:false});
 if(!g){alert('请用支持 WebGL 2 的浏览器打开，并启用硬件加速。');throw Error()}
 const vs=`#version 300 es
 layout(location=2) in vec2 mat;out float family;out float wallY;out vec3 wp;out vec2 kind;layout(location=0) in vec3 p;layout(location=1) in vec3 c;
-uniform float sight;uniform bool skyPass; uniform vec2 beam;uniform bool aerial;uniform vec2 origin;uniform vec3 eye,right,up,forward;uniform float aspect;uniform bool sun;
+uniform float sight;uniform bool skyPass; uniform vec2 beam;uniform bool aerial;uniform vec2 origin;uniform vec3 eye,right,up,forward;uniform float lens;uniform float aspect;uniform bool sun;
 out vec3 color,light;out float dist;
 void main(){
 if(skyPass){vec2 a=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);
-gl_Position=vec4(a,1.,1.);wp=forward*1.62+right*a.x*aspect+up*a.y;return;}
+gl_Position=vec4(a,1.,1.);wp=forward*lens+right*a.x*aspect+up*a.y;return;}
 if(sight>0.&&!sun&&(mat.x==6.||mat.x==12.)){
 vec2 rel=vec2(mod(mat.y,4096.)-2048.,floor(mat.y/4096.)-1700.)-eye.xz;
 float ahead=dot(rel,normalize(forward.xz));
@@ -89,7 +158,7 @@ if(ahead> -3.&&ahead<sight+.4&&abs(dot(rel,right.xz))<5.+.16*ahead){
 gl_Position=vec4(2.,2.,2.,1.);return;}}
 if(mat.x<0.&&(aerial||sun)){gl_Position=vec4(2.,2.,2.,1.);return;}vec3 q=p-eye; float z=dot(q,forward);dist=length(q);
 light=vec3((p.x+beam.x*p.y-origin.x)/200.,(p.z+beam.y*p.y-origin.y)/200.,-p.y/120.);
-gl_Position=sun?vec4(light,1.):vec4(dot(q,right)*1.62/aspect,dot(q,up)*1.62,z*1.00037-.3,z);
+gl_Position=sun?vec4(light,1.):vec4(dot(q,right)*lens/aspect,dot(q,up)*lens,z*1.00037-.3,z);
 color=c;wp=p;kind=mat;if(mat.x==12.)kind.x=0.;family=floor(mat.x*.001+.00001);wallY=p.y;if(mat.x>12.&&mat.x<51.){kind.x=8.;wallY=mat.x-50.;}else if(mat.x>=100.){wallY=mod(mat.x,100.);kind.x=3.+mod(floor(mat.x/100.)-1.,2.);}}`
 const fs=`#version 300 es
 precision highp float;uniform bool skyPass,aerial,indoor,indoorGym;uniform vec2 beam;uniform float night,dusk;uniform int season;uniform vec3 eye;in float family;in float wallY;in vec3 wp;in vec2 kind;in vec3 color,light;in float dist;uniform highp sampler2D contact;uniform highp sampler2D paving;uniform highp sampler2DShadow shadow;uniform bool sun;out vec4 result;
@@ -1442,12 +1511,12 @@ function score(){$('count').textContent='★ '+got.size+' / '+sites.length;try{l
 score()
 function travel(i){if(menu.open)stats.play("campus_teleport",{landmark:sites[i][0]});if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();tell(name+' · 走近星星打卡')}
 const menu=$('menu')
-function openMap(big=false){if(zone)leave();charging=false;if(menu.open){menu.close();return}
+function openMap(big=false){clearInputs();charging=false;if(menu.open){menu.close();return}
 $('search').value='';$('atlas').hidden=big!==true;
-$('free').hidden=big!==true;$('zoom').hidden=big!==true;filter='all';$('category').value='all';if(big===true){mapZoom=1;mx=0;mz=370;paintAtlas()}results();keys={};menu.showModal();if(big!==true)$('search').focus()}
+$('free').hidden=big!==true;$('zoom').hidden=big!==true;filter='all';$('category').value='all';if(big===true){mapZoom=1;mx=0;mz=370;paintAtlas()}results();keys={};menu.showModal();if(big!==true&&!mobile)$('search').focus()}
 $('travel').onclick=()=>openMap();$('mini').onclick=()=>openMap(true);$('close').onclick=()=>menu.close()
-$('reset').onclick=()=>{got.clear();score();travel(0)}
-function fly(){if(zone)return;if(soar)landPlayer();ride=false;resetShot();air=!air;if(air)tell("鸟瞰 · 滚轮缩放，L 切换地名");p=air?1.02:.105;y=vy=0;if(!air&&hit(x,z)){let nearest=sites.map((s,i)=>[hypot(x-s[2],z-s[3]),i]).sort((a,b)=>a[0]-b[0])[0];travel(nearest[1])}}
+$('reset').onclick=()=>{if(got.size&&!confirm('清空已收集的 '+got.size+' 颗星星？此操作不能撤销。'))return;got.clear();score();travel(0)}
+function fly(){if(zone)return;if(soar)landPlayer();ride=false;resetShot();air=!air;if(air)tell(mobile?'鸟瞰 · 拖动转向，摇杆移动':'鸟瞰 · 滚轮缩放，L 切换地名');p=air?1.02:.105;y=vy=0;if(!air&&hit(x,z)){let nearest=sites.map((s,i)=>[hypot(x-s[2],z-s[3]),i]).sort((a,b)=>a[0]-b[0])[0];travel(nearest[1])}}
 function view(){if(air)fly();first=!first;p=.08}
 function jump(){if(!air&&y===0)vy=7}
 $('fly').onclick=fly;$('view').onclick=view;$('jump').onpointerdown=jump
@@ -1457,14 +1526,13 @@ if(e.code==='KeyH'){photo=!photo;document.body.classList.toggle('photo',photo);r
 if(e.code==='KeyT')return startTour();if(e.code==='KeyG')return openMap(true);if(e.code==='KeyR')return travel(0);if(e.code==='KeyF')return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();if(e.code==='KeyM')return openMap();if(menu.open)return;keys[e.code]=1;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyC')view();if(e.code==='KeyV')fly()}
 onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};joy=[0,0]}
 let drag
-canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
-canvas.onpointermove=e=>{if(!drag)return;a+=(e.clientX-drag[0])*.006;p=max(air?.35:-.42,min(1.48,p+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]}
-canvas.onlostpointercapture=()=>drag=null
+
+canvas.onpointermove=e=>{if(!drag||e.pointerId!==pointerLook)return;a+=(e.clientX-drag[0])*.006;p=max(air?.35:-.42,min(1.48,p+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]}
+
 canvas.onwheel=e=>dist=max(3,min(12,dist+e.deltaY*.008))
 let stick=$('stick')
-stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stick.onpointermove(e)}
-stick.onpointermove=e=>{if(!stick.hasPointerCapture(e.pointerId))return;let b=stick.getBoundingClientRect(),u=e.clientX-b.left-58,v=e.clientY-b.top-58,r=max(40,hypot(u,v));joy=[u/r,-v/r];$('nub').style.transform='translate('+u/r*40+'px,'+v/r*40+'px)'}
-stick.onlostpointercapture=()=>{joy=[0,0];$('nub').style.transform=''}
+
+
 function hit(X,Z){return solid(X,Z)||(wallGrid.get(bucket(X,Z))||[]).some(([u,v,w,d])=>abs(X-u)<w+.34&&abs(Z-v)<d+.34)}
 const m=$('mini').getContext('2d')
 function map(){
@@ -1808,7 +1876,7 @@ if(stage>=0)startTour()
 back={x,z,a,p,first,dist}
 zone=type;createRoom(type);stats.play(type==='gym'?'basketball_enter':'library_enter');x=0;z=type==='gym'?-5.4:15.8;y=vy=0;first=true;a=0;p=type==='gym'?-.155:.02;air=soar=ride=false
 bookFound.clear();resetShot();keys={};document.body.classList.add('inside')
-tell(type==='gym'?'Dean Dome · 按住空格蓄力，松开投篮':'Wilson · 靠近三本发光的书，按 E 收集')}
+tell(mobile?(type==='gym'?'长按投篮，金色区松手':'靠近金色藏书，点拾取') :type==='gym'?'Dean Dome · 按住空格蓄力，松开投篮':'Wilson · 靠近三本发光的书，按 E 收集')}
 function leave(){
 if(!zone)return
 ;({x,z,a,p,first,dist}=back);zone='';keys={};y=vy=0;resetShot();lx=1e5;document.body.classList.remove('inside')}
@@ -1825,7 +1893,7 @@ function aim(){
 let mode=sport();if(!mode||ball)return
 let [U,V,H]=targetGame(mode)
 a=Math.atan2(U-x,z-V);p=mode==='basket'?-.16:-.09;first=true
-tell('已对准 · 按住空格，指针到金色区域时松开')}
+tell(mobile?'已对准 · 长按蓄力，金色区松手':'已对准 · 按住空格，指针到金色区域时松开')}
 function resetShot(){charging=false;ball=null;charge=0;trail=[];streak=0}
 function windUp(){
 if(!sport()||ball||charging)return
@@ -1843,7 +1911,7 @@ trail=[];charge=0;sound('ball')}
 function record(win,basket){stats.event(basket?'basketball_shot':'football_kick',{result:win?'score':'miss'});if(win)stats.event(basket?'basketball_score':'football_score');
 if(win){streak++;if(basket){save.hoops++;earn(2)}else{save.kicks++;earn(3)}
 save.best=max(save.best,streak);store();sound('swish');tell((basket?'空心入网':'射门得分')+' · 连中 '+streak+' 次')}
-else{streak=0;tell('差一点！按 Q 自动对准，再试一次')}}
+else{streak=0;tell(mobile?'差一点！点对准，再试一次':'差一点！按 Q 自动对准，再试一次')}}
 function shoot(dt,time){
 let mode=sport(),present=!!mode&&!photo
 $('power').hidden=!present
@@ -1851,7 +1919,7 @@ if(!mode){if(ball||charging)resetShot();return}
 let hoop=mode==='basket'
 if(charging){pulse+=dt*.89;charge=1-abs(1-pulse%2)}
 $('meter').style.left=charge*100+'%'
-$('points').textContent=(hoop?'投篮  '+save.hoops:'射门  '+save.kicks)+'　连中 '+streak+'　Q 对准 · 长按空格'
+$('points').textContent=(hoop?'投篮  '+save.hoops:'射门  '+save.kicks)+'　连中 '+streak+(mobile?'　长按蓄力 · 金色区松开':'　Q 对准 · 长按空格')
 if(!ball){
 if(first&&!photo){
 let U=x+.36*cos(a)+.72*sin(a),V=z+.36*sin(a)-.72*cos(a)
@@ -1909,7 +1977,7 @@ if(r(33,1544)<100){what='gym';prompt='进入 Dean Dome 投篮'}
 if(r(9.6,420.4)<57){what='bell';prompt='敲响钟楼'}
 if(inField()){what='aim';prompt='对准球门'}}
 activity=what;action.hidden=!prompt
-let str=(what?'E　':'')+prompt
+let str=(what&&!mobile?'E　':'')+prompt;action.disabled=!what
 if(str!==lastAction){action.textContent=str;lastAction=str}
 $('exitRoom').hidden=!zone
 for(let i=fx.length-1;i>=0;i--){
@@ -1921,7 +1989,7 @@ if(!activity)return
 if(activity==='drink'){stats.play('well_drink');fast=35;earn(0);sound('water')
 for(let j=0;j<46;j++)fx.push({x:WX,y:1.4,z:WZ,u:2*Math.random()-1,h:1+Math.random()*2.9,v:2*Math.random()-1,t:performance.now(),c:0x91e5ff})}
 else if(activity==='bell'){stats.play('ring_bell');sound('bell');if(save.hour>16.9||save.hour<6.5)earn(4);else tell('钟声响起 · 傍晚再来可获得纪念章')}
-else if(activity.startsWith('book')){bookFound.add(Number(activity.slice(4)));if(bookFound.size===3){stats.play('library_complete');earn(1);tell('三册已集齐 · 按 E 回到校园')}else tell('找到藏书 · '+bookFound.size+' / 3')}
+else if(activity.startsWith('book')){bookFound.add(Number(activity.slice(4)));if(bookFound.size===3){stats.play('library_complete');earn(1);tell(mobile?'三册已集齐 · 点回到校园':'三册已集齐 · 按 E 回到校园')}else tell('找到藏书 · '+bookFound.size+' / 3')}
 else if(activity==='leave')leave()
 else if(activity==='aim')aim()
 else enter(activity)}
@@ -1930,11 +1998,11 @@ if(zone)leave()
 if(air)fly()
 if(kind==='ride'){
 if(soar)landPlayer()
-ride=!ride;if(ride)stats.play('bike_start');first=false;tell(ride?'骑行 · Shift 加速，B 下车':'已下车')}
+ride=!ride;if(ride)stats.play('bike_start');first=false;tell(ride?(mobile?'骑行 · 长按加速，点下车结束':'骑行 · Shift 加速，B 下车'):'已下车')}
 if(kind==='sky'){
 if(soar){landPlayer();return}
 ride=false;soar=true;stats.play('flight_start');height=altitude(x,z)+12;first=true;p=.24;y=vy=0
-tell('自由飞行 · 空格升高，Shift 下降，X 着陆')}}
+tell(mobile?'自由飞行 · 长按上升或下降':'自由飞行 · 空格升高，Shift 下降，X 着陆')}}
 function landPlayer(){
 soar=false;first=false;p=.105;vy=y=0
 if(hit(x,z)){
@@ -1952,7 +2020,11 @@ B(0,.68,-.56,.07,.69,.088,0x304252);B(0,1.33,-.56,.96,.095,.09,0x182e3b)
 for(let j of [-1,1]){B(j*.23,.45+j*.149*sin(t),.18*cos(t)*j,.24,.13,.32,cream);B(j*.18,.54+j*.12*sin(t),.09,.24,.53,.24,0x253550)}}
 
 function board(){
-keys={};charging=false
+clearInputs()
+label('route',stage<0?(mobile?'步行导览':'步行导览　T'):'结束导览')
+const rc=document.querySelector?.('[data-do="ride"]'),sc=document.querySelector?.('[data-do="sky"]')
+if(rc)rc.firstChild.nodeValue=(ride?'下车':'自行车')+(mobile?'':'　B')
+if(sc)sc.firstChild.nodeValue=(soar?'着陆':'自由飞行')+(mobile?'':'　X')
 $('hour').value=save.hour;$('hm').textContent=$('clock').textContent
 $('auto').textContent=save.auto?'时间流动':'固定时间'
 $('audio').textContent=save.audio?'音效开':'音效关'
@@ -1987,7 +2059,9 @@ function goGround(X,Z,A=0,P=.12){if(zone)leave();if(stage>=0)startTour()
 x=clamp(X,-1880,1880);z=clamp(Z,-1650,2450);a=A;air=ride=false;resetShot();landPlayer();p=P;keys={};menu.close();tell('已抵达附近可步行的位置')}
 function onControl(e){
 if(book.open||menu.open||e.repeat)return
+if(studyID!==null&&/^Digit[1-3]$/.test(e.code))return answerQuiz(+e.code.slice(-1)-1)
 if(e.code==='KeyN')return study()
+if(studyID!==null&&!['KeyJ','Escape','KeyH','KeyI','KeyM','KeyG','KeyR','KeyT','KeyP'].includes(e.code))return
 if(e.code==='KeyJ'&&studyID!==null)return revealStudy()
 if(studyID!==null&&['Escape','KeyH','KeyI','KeyM','KeyG','KeyR','KeyT'].includes(e.code)){endStudy();if(['Escape','KeyH'].includes(e.code))return}
 if(e.code==='Escape'){if(zone)leave();else if(photo){photo=false;document.body.classList.remove('photo')}else if(soar)landPlayer();return}
@@ -2003,21 +2077,21 @@ if(e.code==='KeyC'&&soar)return
 baseKey(e)}
 onkeydown=onControl
 onkeyup=e=>{if(e.code==='Space')fire();keys[e.code]=0}
-onblur=()=>{keys={};joy=[0,0];charging=false}
-$('jump').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);if(sport())windUp();else if(soar)keys.Space=1;else jump()}
-$('jump').onpointerup=()=>{keys.Space=0;fire()}
-$('down').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);keys.ShiftLeft=1}
-$('down').onlostpointercapture=()=>keys.ShiftLeft=0
-$('fly').onclick=()=>{if(!zone)fly()}
-$('view').onclick=()=>{if(!soar)view()}
 
 let last=performance.now(),walk=0
+let greeted=false
 function frame(time){
 stats.tick(false)
-if(document.hidden||menu.open||book.open||$("cwConsent").open){last=time;requestAnimationFrame(frame);return}let dt=min(.055,(time-last)/1000);last=time
+if(document.hidden||menu.open||book.open||$("cwConsent").open){last=time;requestAnimationFrame(frame);return}if(!greeted){
+ greeted=true
+ try{if(mobile&&!location.hash&&!localStorage.getItem('cw_hint9')){
+ tell('左手摇杆移动 · 右手滑动转向');localStorage.setItem('cw_hint9','1')
+ }}catch{}
+}
+let dt=min(.055,(time-last)/1000);last=time
 fast=max(0,fast-dt);phase(dt)
 let u=joy[0]+(keys.KeyD||0)-(keys.KeyA||0),v=joy[1]+(keys.KeyW||0)-(keys.KeyS||0)+(keys.ArrowUp||0)-(keys.ArrowDown||0)
-if(u||v)stats.play()
+if(u||v||keys.Space||keys.ShiftLeft||charging)stats.play()
 a+=dt*2*((keys.ArrowRight||0)-(keys.ArrowLeft||0))
 let S=sin(a),C=cos(a),speed=dt*(air?100:soar?27:ride?keys.ShiftLeft?15:9.7:zone?4.65:keys.ShiftLeft?11.4:fast>0?9.1:5.1)/max(1,hypot(u,v))
 let X=clamp(x+(u*C+v*S)*speed,-1880,1880),Z=clamp(z+(u*S-v*C)*speed,-1650,2450)
@@ -2035,7 +2109,8 @@ if(!air&&r<1.65){got.add(i);stats.event('campus_star',{landmark:sites[i][0]});sc
 let h=altitude(U,V)+(i===5?.77:i===0?1.94:1.7)+.15*sin(time*.003),angle=time*.003
 for(let [j,row] of ['0001000','0011100','1111111','0111110','0011100','0110110','0100010'].entries())for(let k=0;k<7;k++)if(row[k]==1)box(U+(k-3)*.16*cos(angle),h-j*.16,V-(k-3)*.16*sin(angle),.163,.165,.24,j<3?0xffe258:0xffb61b,angle)
 })
-$('place').textContent=zone?(zone==='gym'?'Dean Dome':'Wilson · 阅览室'):x>61&&x<96&&z>409&&z<442?'Stadium Drive':hypot(x-9.6,z-420.4)<42?'Bell Tower':title
+let placeTitle=zone?(zone==='gym'?'Dean Dome':'Wilson · 阅览室'):x>61&&x<96&&z>409&&z<442?'Stadium Drive':hypot(x-9.6,z-420.4)<42?'Bell Tower':title
+label('place',placeTitle)
 let floor=altitude(x,z)+(hypot(x-WX,z-WZ)<2.85?.375:abs(x-130)<20&&abs(z-294)<9?-.21*min(5,max(0,Math.floor(min(20-abs(x-130),9.5-abs(z-294)))))+.04:((q)=>abs(q[0])<56&&abs(q[1])<27)(localField(x,z))?.205:.085)
 for(let [U,V,D,W] of [[5,274,-1,12],[4,46,1,7.2]])if(abs(x-U)<W&&(z-V)*D>=-3&&(z-V)*D<6.8)floor=altitude(U,V)+min(1.7,.17*Math.ceil((6.8-(z-V)*D)/.61))
 if(!soar&&!air&&!zone){
@@ -2050,13 +2125,13 @@ for(let i of [-1,1]){let f=sin(walk)*i*.21;B(i*.18,.1,f,.32,.64,.36,0x233855);B(
 B(0,.67,0,.72,.8,.48,coats[save.coat]);B(0,.7,0,.73,.09,.49,white);B(0,1.43,0,.64,.6,.59,0xffbf8e);B(0,1.62,.22,.68,.44,.23,0x4c3028);B(0,1.95,0,.78,.23,.76,blue);B(0,1.92,-.34,.77,.08,.58,white)
 for(let [j,row] of ['1000101111','1100101000','1010101000','1001101000','1000101111'].entries())for(let i=0;i<row.length;i++)if(row[i]==1)B((i-4.5)*.058,1.21-j*.062,.25,.059,.063,.035,white)
 }
-visitors(time,dt);guide();weather(time);interactions(time);shoot(dt,time);let count=upload(moving)
+visitors(time,dt);guide();weather(time);interactions(time);syncHUD();shoot(dt,time);let count=upload(moving)
 let R=air?dist*32:first?0:dist,H=air?1:first?1.75:ride?2.86:2.55
 if(!air&&!first){for(let r=.4;r<R;r+=.2)if(stop(x-r*S*cos(p),z+r*C*cos(p))){R=max(.25,r-.25);break}}
-let ratio=min(devicePixelRatio,1.55,Math.sqrt((takeShot?7800000:2600000)/(innerWidth*innerHeight))),W=Math.round(innerWidth*ratio),L=Math.round(innerHeight*ratio)
+let ratio=min(devicePixelRatio,takeShot?2:mobile?1.35:1.55,Math.sqrt((takeShot?4800000:mobile?1100000:2600000)/(innerWidth*innerHeight))),W=Math.round(innerWidth*ratio),L=Math.round(innerHeight*ratio)
 if(canvas.width!==W||canvas.height!==L){canvas.width=W;canvas.height=L}
 g.uniform1i(uniform('aerial'),air?1:0);if(!zone)shadows();g.viewport(0,0,W,L);g.clearColor(.54,.795,.986,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
-g.uniform1f(uniform('aspect'),W/L);g.uniform3f(uniform('eye'),x-S*R*cos(p),max(zone?.46:altitude(x-S*R*cos(p),z+C*R*cos(p))+.55,floor+y+H+R*sin(p)),z+C*R*cos(p))
+g.uniform1f(uniform('lens'),studyID!==null?clamp(1.62*W/L,.88,1.62):1.62);g.uniform1f(uniform('aspect'),W/L);g.uniform3f(uniform('eye'),x-S*R*cos(p),max(zone?.46:altitude(x-S*R*cos(p),z+C*R*cos(p))+.55,floor+y+H+R*sin(p)),z+C*R*cos(p))
 g.uniform3f(uniform('right'),C,0,S);g.uniform3f(uniform('forward'),S*cos(p),-sin(p),-C*cos(p));g.uniform3f(uniform('up'),S*sin(p),cos(p),-C*sin(p))
 if(zone){let item=interiors[zone];draw(item.buf,item.n);namesLayer.hidden=true}
 else{drawSky();renderArea(x,z,air?570:380);annotate(S,C,R,H,floor);map()}
@@ -2068,13 +2143,13 @@ if(k==='bellview'){travel(7);x=9;z=386.5;a=PI;p=-.405}
 if(k==='lotview'){travel(7);x=89;z=436;a=-1.26;p=-.141;dist=6;tell("Stadium Drive · 露天停车区")}}
 let studyOrder=[23,65,21,202,101,187,156,146,15,283,...Object.keys(studies).map(Number).filter(i=>![23,65,21,202,101,187,156,146,15,283].includes(i))]
 let studyIndex=-1
-function endStudy(){
+function endStudy(){if(studyID!==null&&!quizAnswered)quizRun=0;
 studyID=null;$('studyPanel').hidden=true;photo=false;document.body.classList.remove('photo')
 }
-function revealStudy(){if(studyID!==null)stats.play('quiz_reveal');
-if(studyID===null)return
-$('studyName').textContent=sites[studyID][0]+' · '+studies[studyID][2];$('reveal').hidden=true}
+function revealStudy(){answerQuiz(-1)}
 function study(i=studyOrder[studyIndex===-1?Math.floor(Math.random()*studyOrder.length):(studyIndex+1)%studyOrder.length]){
+if(studyID!==null&&!quizAnswered)quizRun=0
+clearInputs()
 let {X,Z,A,H,W}=lookouts[i];stats.event('quiz_round',{landmark:sites[i][0]});
 travel(i)
 let chosen=null,best=-1e6,D=max(19,min(40,max(H*1.6,W*.8)))
@@ -2109,13 +2184,123 @@ if(i===297){x=174;z=1049;a=Math.atan2(X-x,z-Z);p=-.25}
 if(hit(x,z)&&chosen)[x,z,a,p]=chosen
 first=true;photo=true;document.body.classList.add('photo')
 studyID=i;studyIndex=studyOrder.indexOf(i)
-$('studyName').textContent='猜猜这是哪栋楼　'+(studyIndex+1)+' / '+studyOrder.length
+askQuiz(i)
 $('reveal').hidden=false;$('studyPanel').hidden=false
 clearTimeout(timer);$('msg').hidden=true
 }
 $('nextStudy').onclick=()=>study()
 $('reveal').onclick=revealStudy
 $('exitStudy').onclick=endStudy
+
+const touchQuery=typeof matchMedia==='function'?matchMedia('(pointer:coarse),(max-width:690px)'):{matches:false}
+let mobile=touchQuery.matches,lastMode='',pointerLook=null,stickId=null
+function label(id,v){if($(id).textContent!==v)$(id).textContent=v}
+function syncHUD(){
+ const mode=mobile+'|'+[air,soar,zone,ride,sport(),labels,first].join('|')
+ if(mode===lastMode)return
+ lastMode=mode
+ for(const [id,v] of Object.entries({
+  jump:air?'拉近':soar?'上升':sport()==='basket'?'投篮':sport()?'射门':ride?'下车':'跳跃',
+  down:air?'拉远':soar?'下降':zone?'':'加速',
+  fly:air?'返回':soar?'着陆':zone?'':'鸟瞰',
+  view:air?(labels?'隐名':'地名'):soar?'拍照':'视角'
+ })){label(id,v);$(id).hidden=!v}
+ if(!mobile)return
+ label('reveal','揭晓');label('nextStudy','下一栋')
+ label('help','左手摇杆移动，右手拖动画面转向。按住加速，骑车时点下车。鸟瞰时点拉近或拉远。球场上先点对准，再长按投篮或射门，指针进入金色区时松手。')
+ label('savepic','拍照保存');label('route',stage<0?'步行导览':'结束导览');label('fullmap','校园全图')
+}
+function syncLayout(){
+ if(!touchQuery.matches){
+ label('reveal','J　揭晓');label('nextStudy','N　下一栋')
+ label('help','WASD 移动，拖动环顾，Shift 加速。X 飞行，空格升高，Shift 下降。V 鸟瞰，C 切换视角，H 隐藏界面。E 互动，Esc 退出室内。')
+ label('savepic','拍照保存　P');label('fullmap','校园全图　G')
+ }
+ mobile=touchQuery.matches;lastMode='';lastAction=''
+ $('more').firstChild.nodeValue=mobile?'玩法':'玩法 · I　'
+ $('travel').lastChild.nodeValue=mobile?'地标传送':'　地标传送 ↗'
+ {
+ for(const [k,t] of [['ride','自行车'],['sky','自由飞行'],['study','看建筑猜地点']]){
+ let b=document.querySelector('[data-do="'+k+'"]');b.firstChild.nodeValue=t+(mobile?'':'　'+({ride:'B',sky:'X',study:'N'})[k])
+ if(k==='study')b.querySelector('small').textContent=mobile?'三选一 · 48 栋建筑':'1–3 作答 · J 揭晓 · Esc 离开'
+ }
+ }
+ syncHUD()
+ if(studyID!==null&&!quizAnswered)quizChoices.forEach((v,j)=>label('option'+j,(mobile?'':(j+1)+' · ')+sites[v][0]))
+}
+function clearInputs(){
+ keys={};joy=[0,0];drag=null;pointerLook=stickId=null;charging=false
+ $('nub').style.transform=''
+}
+onblur=clearInputs
+if(typeof document.querySelector==='function'){
+ syncLayout()
+ touchQuery.addEventListener?.('change',syncLayout)
+ document.addEventListener('visibilitychange',clearInputs)
+}
+canvas.onpointerdown=e=>{
+ if(pointerLook!==null)return
+ pointerLook=e.pointerId;drag=[e.clientX,e.clientY];canvas.setPointerCapture(pointerLook)
+}
+canvas.onlostpointercapture=e=>{if(e.pointerId===pointerLook){pointerLook=null;drag=null}}
+stick.onpointerdown=e=>{
+ if(stickId!==null)return
+ stickId=e.pointerId;stick.setPointerCapture(stickId);stick.onpointermove(e)
+}
+stick.onpointermove=e=>{
+ if(stickId!==e.pointerId)return
+ const b=stick.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dz=e.clientY-b.top-b.height/2,d=hypot(dx,dz)
+ const radius=b.width*.315,r=max(radius,d)
+ joy=d<5?[0,0]:[dx/r,-dz/r]
+ $('nub').style.transform='translate('+joy[0]*radius+'px,'+(-joy[1]*radius)+'px)'
+}
+stick.onlostpointercapture=e=>{if(stickId===e.pointerId){stickId=null;joy=[0,0];$('nub').style.transform=''}}
+$('jump').onpointerdown=e=>{
+ if(air){dist=max(3,dist-1.25);return}
+ if(ride&&!sport()){transport('ride');return}
+ e.currentTarget.setPointerCapture(e.pointerId)
+ if(sport())windUp();else if(soar)keys.Space=1;else jump()
+}
+$('jump').onpointerup=()=>{keys.Space=0;fire()}
+$('jump').onlostpointercapture=()=>{keys.Space=0;charging=false}
+$('down').onpointerdown=e=>{
+ if(air){dist=min(12,dist+1.25);return}
+ e.currentTarget.setPointerCapture(e.pointerId);keys.ShiftLeft=1
+}
+$('down').onlostpointercapture=()=>keys.ShiftLeft=0
+$('fly').onclick=()=>{if(soar)landPlayer();else if(!zone)fly()}
+$('view').onclick=()=>{if(air)labels=!labels;else if(soar)takeShot=true;else view()}
+let quizChoices=[],quizRun=0,quizRecord=0,quizSolved=new Set(),quizAnswered=false
+try{
+ const q=JSON.parse(localStorage.getItem('cw_quiz9')||'{}')
+ quizRecord=Number(q.record)||0;quizSolved=new Set((q.solved||[]).filter(i=>studyOrder.includes(i)))
+}catch{}
+function askQuiz(i){
+ quizAnswered=false
+ const rest=studyOrder.filter(n=>n!==i)
+ const draw=()=>rest.splice(Math.floor(Math.random()*rest.length),1)[0]
+ quizChoices=[draw(),draw()];quizChoices.splice(Math.floor(Math.random()*3),0,i)
+ label('studyName','哪栋楼？　已认出 '+quizSolved.size+' / '+studyOrder.length+'　连对 '+quizRun)
+ for(let j=0;j<3;j++){
+  const b=$('option'+j)
+  b.textContent=(mobile?'':(j+1)+' · ')+sites[quizChoices[j]][0]
+  b.onclick=()=>answerQuiz(j)
+ }
+ $('answers').hidden=false;$('story').hidden=true
+}
+function answerQuiz(j){
+ if(quizAnswered||studyID===null)return
+ quizAnswered=true
+ const correct=quizChoices[j]===studyID
+ quizRun=correct?quizRun+1:0
+ if(correct){quizSolved.add(studyID);quizRecord=max(quizRun,quizRecord)}
+ try{localStorage.setItem('cw_quiz9',JSON.stringify({record:quizRecord,solved:[...quizSolved]}))}catch{}
+ stats.play(j<0?'quiz_reveal':correct?'quiz_correct':'quiz_miss',{landmark:sites[studyID][0]})
+ $('answers').hidden=true;$('reveal').hidden=true
+ label('studyName',(j<0?'答案':correct?'答对了！':'再试试！')+' · '+sites[studyID][0])
+ label('story',studies[studyID][2]+'　｜　已认出 '+quizSolved.size+'/48 · 连对 '+quizRun+' · 最佳 '+quizRecord)
+ $('story').hidden=false
+}
 
 const stats=(()=>{
  const inert={play(){},event(){},tick(){}}
