@@ -1,6 +1,9 @@
 # Carolina Walk · UNC Chapel Hill
 一款非官方的校园方块漫游游戏。下载并解压项目，用支持 WebGL 2 的浏览器打开 `index.html`。游戏代码、样式和地图都在这个文件里，无需安装依赖。也可以在项目目录运行 `python3 -m http.server 8000`，访问 http://localhost:8000/ 。
 
+## Franklin Street · 街景
+从玩法菜单或[四站街景](https://emilysun07.github.io/UNC-Carolina-Walk/#franklin)进入。左右切换，点「自由走」离开。参考 [Top of the Hill 楼层](https://www.thetopofthehill.com/contact)、[Varsity Theatre](https://commons.wikimedia.org/wiki/File:Varsity_Theatre_Franklin_Street_Chapel_Hill_NC.jpg)、[Carolina Coffee Shop](https://restaurantguru.com/Carolina-Coffee-Shop-Chapel-Hill) 和 [Sutton’s](https://www.ourstate.com/suttons-drug-store/)。[历史协会资料](https://chapelhillhistoricalsociety.org/suttons-159-e-franklin/)。店面比例和位置为近似，电影排片为虚构。两个 Sutton’s 点位保留旧编号，共用一处门面。
+
 ## The Pit · 环景
 从「玩法」进入，或打开[五处校园取景点](https://emilysun07.github.io/UNC-Carolina-Walk/#pitwalk)。用左右箭头或屏幕按钮切换，点「自由走」可从当前地点出发。取景参考 2008–2015 年间的照片，部分店面陈设、颜色和景观经过简化。
 
