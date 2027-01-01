@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Carolina Walk · UNC Chapel Hill · 9</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Carolina Walk · UNC Chapel Hill · 10</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#84caf9;color:white;font:600 14px system-ui;overflow:hidden}#scene{width:100%;height:100%;position:fixed;cursor:grab}#scene:active{cursor:grabbing}button,.panel,dialog{background:#102a43ed;color:white;border:2px solid #fff9;border-radius:13px;box-shadow:0 4px 0 #10253e55;font:inherit}button{padding:11px 16px;cursor:pointer}button:hover{background:#29618a}header,nav,footer,#tools{display:flex;align-items:center;gap:9px;position:fixed}header{top:22px;left:24px;padding:11px 17px 11px 12px}small{display:block;color:#a3d8ff;letter-spacing:2px;font-size:10px;font-weight:800}strong{font-size:20px}nav{right:24px;top:22px}#count{color:#ffda78}footer{bottom:22px;left:50%;transform:translateX(-50%);padding:10px 15px;white-space:nowrap;font-size:12px}kbd{background:#ecf7ff;color:#133959;padding:3px 6px;border-radius:4px;font:bold 12px monospace;box-shadow:0 2px #83b2d2}#mini{position:fixed;bottom:22px;right:24px;border-radius:50%;border:4px solid white;width:158px;cursor:pointer}#msg{position:fixed;top:18%;left:50%;transform:translateX(-50%);padding:10px 18px;white-space:nowrap;pointer-events:none}dialog{width:min(420px,94vw);padding:20px;max-height:90vh;overflow:auto;touch-action:pan-y}dialog::backdrop{background:#08223a77;backdrop-filter:blur(4px)}#list{display:grid;gap:7px;margin:16px 0;grid-template-columns:1fr 1fr}#list button{text-align:left;font-size:13px;padding:12px 9px;border:1px solid #ffffff40}#list small{letter-spacing:0;margin-top:4px;font-size:12px}#close{float:right;padding:4px 10px}p{font-size:12px;line-height:1.7;color:#bfdef4;margin:6px 0}#tools,#stick{display:none}#tools{right:14px;bottom:25px}#stick{position:fixed;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:#16314d66;border:2px solid #fffa}#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#fffd}
 @media(pointer:coarse),(max-width:690px){#tools,#stick{display:flex}footer{display:none}#mini{width:100px;top:77px;right:12px}nav{top:12px;right:10px}header{top:10px;left:10px;padding:7px;gap:4px}svg{width:32px}strong{font-size:15px}button{padding:10px}small{font-size:9px;letter-spacing:1px}#msg{top:34%;font-size:12px}}
@@ -50,13 +50,20 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <button data-do="gym">Dean Dome<small>自由投篮</small></button><button data-do="kick">Kenan Stadium<small>橄榄球射门</small></button>
 <button data-do="library">Wilson Library<small>寻找三本藏书</small></button><button data-do="town">Franklin Street<small>沿街散步</small></button>
 <button data-do="bellview">Bell Tower<small>钟楼与林荫道</small></button><button data-do="lotview">Stadium Drive<small>钟楼旁露天停车区</small></button><button data-do="pitview">The Pit<small>Lenoir 餐厅正面</small></button><button data-do="varsity">Varsity<small>剧院街景</small></button><button data-do="study">看建筑猜地点　N<small>1–3 作答 · J 揭晓 · Esc 离开</small></button><button data-do="ride">自行车　B</button><button data-do="sky">自由飞行　X</button>
-<button data-do="pin">收藏此处</button><button data-do="home">回到收藏点</button>
+<button data-do="pitwalk">The Pit · 环景<small>五处建筑取景点</small></button><button data-do="pin">收藏此处</button><button data-do="home">回到收藏点</button>
 </div>
 <section><label>时间　<output id="hm"></output></label><input id="hour" min="0" max="23.9" step=".1" type="range"><div class="row"><button id="auto"></button><button id="season"></button><button id="coat"></button><button id="audio"></button></div></section>
 <div class="row"><button id="savepic">拍照保存　P</button><button id="route">步行导览　T</button><button id="fullmap">校园全图　G</button></div>
 <h3>校园纪念章 <span id="records"></span></h3><div id="badges"></div>
 <button hidden id="cwManage">游玩统计</button><p id="help">WASD 移动，拖动环顾，按住 Shift 加速。X 飞行，空格升高，Shift 下降，X 着陆。V 鸟瞰，C 切换视角，H 隐藏界面。E 互动，Esc 退出室内。全图可切换为自由选点。</p>
 <p>公交按地图中的部分线路模拟行驶，不对应实时班次。坡道、停车位、室内和部分街景为游戏化设计。建筑参考 UNC GIS 和公开照片，地形参考 NOAA 托管的 2015 年北卡点云与 USGS NED。地点以地图快照为准。</p></dialog>
+<style>
+#pitControls{position:fixed;left:50%;transform:translateX(-50%);bottom:max(15px,env(safe-area-inset-bottom));max-width:96vw;width:max-content;padding:5px 9px;background:#102b42ee;color:white;text-align:center;border:1px solid #96c1dc;border-radius:10px}
+#pitLabel{display:block;margin-bottom:1px;font-size:13px}
+#pitControls button{padding:8px 12px;margin:2px;background:#214e70;box-shadow:none;border:1px solid #76accb}
+body:has(#pitControls:not([hidden])) :is(footer,#action,#tools,#stick,#mini,header,#power){visibility:hidden}
+</style>
+<div id="pitControls" hidden><strong id="pitLabel"></strong><button id="pitPrev">← 上一处</button><button id="pitNext">下一处 →</button><button id="pitExit">自由走</button></div>
 <div id="studyPanel" hidden><div id="studyName"></div><div id="answers" hidden><button id="option0"></button><button id="option1"></button><button id="option2"></button></div><div id="story" hidden></div><button id="reveal">J　揭晓</button><button id="nextStudy">N　下一栋</button><button id="exitStudy">退出</button></div><style>
 #cwConsent{max-width:min(420px,92vw);width:auto;background:#102e46;color:#fff;padding:22px;border:1px solid #90c9ed;border-radius:14px;font:15px/1.65 system-ui;max-height:88dvh;overflow:auto}
 #cwConsent *{touch-action:pan-y}
@@ -156,10 +163,10 @@ vec2 rel=vec2(mod(mat.y,4096.)-2048.,floor(mat.y/4096.)-1700.)-eye.xz;
 float ahead=dot(rel,normalize(forward.xz));
 if(ahead> -3.&&ahead<sight+.4&&abs(dot(rel,right.xz))<5.+.16*ahead){
 gl_Position=vec4(2.,2.,2.,1.);return;}}
-if(mat.x<0.&&(aerial||sun)){gl_Position=vec4(2.,2.,2.,1.);return;}vec3 q=p-eye; float z=dot(q,forward);dist=length(q);
+if((mat.x==-2.&&sight>0.)||(mat.x==-1.&&(aerial||sun))){gl_Position=vec4(2.,2.,2.,1.);return;}vec3 q=p-eye; float z=dot(q,forward);dist=length(q);
 light=vec3((p.x+beam.x*p.y-origin.x)/200.,(p.z+beam.y*p.y-origin.y)/200.,-p.y/120.);
 gl_Position=sun?vec4(light,1.):vec4(dot(q,right)*lens/aspect,dot(q,up)*lens,z*1.00037-.3,z);
-color=c;wp=p;kind=mat;if(mat.x==12.)kind.x=0.;family=floor(mat.x*.001+.00001);wallY=p.y;if(mat.x>12.&&mat.x<51.){kind.x=8.;wallY=mat.x-50.;}else if(mat.x>=100.){wallY=mod(mat.x,100.);kind.x=3.+mod(floor(mat.x/100.)-1.,2.);}}`
+color=c;wp=p;kind=mat;if(mat.x==12.||mat.x==-2.)kind.x=0.;family=floor(mat.x*.001+.00001);wallY=p.y;if(mat.x>12.&&mat.x<51.){kind.x=8.;wallY=mat.x-50.;}else if(mat.x>=100.){wallY=mod(mat.x,100.);kind.x=3.+mod(floor(mat.x/100.)-1.,2.);}}`
 const fs=`#version 300 es
 precision highp float;uniform bool skyPass,aerial,indoor,indoorGym;uniform vec2 beam;uniform float night,dusk;uniform int season;uniform vec3 eye;in float family;in float wallY;in vec3 wp;in vec2 kind;in vec3 color,light;in float dist;uniform highp sampler2D contact;uniform highp sampler2D paving;uniform highp sampler2DShadow shadow;uniform bool sun;out vec4 result;
 void main(){if(sun){result=vec4(1);return;}
@@ -321,7 +328,7 @@ function box(x,y,z,w,h,d,col,a=0){
 if(baking){if(data.length>240000)pack();y+=lift??altitude(x,z)}
 let r=(col>>16)/255,b=(col&255)/255,l=(col>>8&255)/255,pts=[]
 for(let i=0;i<8;i++){let u=(i&1?w:-w)/2,v=(i&4?d:-d)/2;pts.push([x+u*cos(a)+v*sin(a),y+(i&2?h:0),z+v*cos(a)-u*sin(a)])}
-for(let [i,j,k,m,f] of faces)for(let t of [i,j,k,i,k,m])data.push(...pts[t],r*f,l*f,b*f,clouds?-1:treeCode?(foliage?6:12):col===0xff4a50?9:col===0x995441||col===0xa8583c?10:col===0x73d6a1||col===0xfffaaa?11:col===0xffedb8||col===0xffefbc||col===0xffffcf?7:0,treeCode)
+for(let [i,j,k,m,f] of faces)for(let t of [i,j,k,i,k,m])data.push(...pts[t],r*f,l*f,b*f,col===0x263e4e?-2:clouds?-1:treeCode?(foliage?6:12):col===0xff4a50?9:col===0x995441||col===0xa8583c?10:col===0x73d6a1||col===0xfffaaa?11:col===0xffedb8||col===0xffefbc||col===0xffffcf?7:0,treeCode)
 }
 function upload(buf){g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(data),g.STATIC_DRAW);let n=data.length/8;data=[];return n}
 function draw(buf,n){g.bindBuffer(g.ARRAY_BUFFER,buf);for(let i=0;i<3;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,i===2?2:3,g.FLOAT,false,32,i*12)}g.drawArrays(g.TRIANGLES,0,n)}
@@ -390,7 +397,12 @@ paving(77.7,277,17.6,12,'#c5beab')
 for(let [n,typ,x,z,a] of entryData){
 if(!n||typ==='home')continue
 ctx.beginPath();ctx.lineTo(x,z);ctx.lineTo(x-4.18*sin(a),z+4.18*cos(a));ctx.strokeStyle='#bc8669';ctx.lineWidth=typ==='main'?3.63:1.86;ctx.stroke()}
-paving(130,294,63,35,'#b47154')
+paving(130,293,63,34,'#af6c4e')
+paving(136,273,40,15.6,'#b37052')
+paving(166,299,22,41,'#af6b4c')
+paving(168,253,25,51,'#ad6c4e')
+paving(100,280,28,7,'#b47154')
+paving(167,283,19,1,'#d3b398');paving(159,299,1,35,'#d3b398')
 const surf=g.createTexture()
 g.activeTexture(g.TEXTURE1);g.bindTexture(T,surf);g.texImage2D(T,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,land)
 g.generateMipmap(T);g.uniform1i(uniform('paving'),1);g.activeTexture(g.TEXTURE0)
@@ -462,7 +474,12 @@ let f=.77+.22*abs(dx*.86+dz*.51),R=(col>>16)*f/255,G=(col>>8&255)*f/255,B=(col&2
 for(let m=0;m<N;m++){
 let u=x+dx*pitch*(m+.5),v=z+dz*pitch*(m+.5)
 cuts[m]=min(floors,max(cuts[m],Math.ceil((altitude(u,v)-lift+.35-plinth)/step-.208)))
-if(D<2.35||step<2.15||name==='Bell Tower Deck')cuts[m]=floors}
+if(name==='Walter Royal Davis Library'&&((u<185&&v>230)||(v>269.4&&u<250))||
+ name==='Graham Student Union'&&u<178&&v<322||
+ name==='Lenoir Hall'&&v>266.1&&u>123&&u<132||
+ name==='UNC Student Stores'&&v<308||
+ name==='House Undergraduate Library'&&v<284||
+ D<2.35||step<2.15||name==='Bell Tower Deck')cuts[m]=floors}
 for(let k=i;k<j;k++){
 let [a,b]=P[k],[c,d]=P[(k+1)%P.length],A=((a-x)*dx+(b-z)*dz)/pitch,L=((c-x)*dx+(d-z)*dz)/pitch
 if(L<=A)continue
@@ -567,13 +584,7 @@ for(let z of [-37,-24,-11,1])box(X,12,z,1.5,4.45,1.45,brick)
 for(let z of [-34,-28,-22,-16,-10,-4]){let U=X-Math.sign(X)*4
 box(U,12,z,2.4,2.8,2.5,cream);box(U,14.75,z,2.6,.33,2.8,roof);box(U-Math.sign(X)*1.25,12.5,z,.22,1.9,1.42,0x3a4d60)}}
 lift=altitude(147,-164);dome(145,13.5,-164,7.84,0x8ba6ac)
-lift=altitude(226,230)
-for(let j=0;j<8;j++){
-box(227,3.3*j,272,78,.6,2,0xd8ba91)
-box(227,3.3*j+.61,271.9,78,2.6,1.7,0x3c5768)}
-for(let j=0;j<29;j++)box(188+j*2.8,0,273,.52,26.82,1.15,0xc4a87d)
-box(227,5.5,274,79,.76,6.6,cream);box(227,5.7,277.32,19,1.9,.35,0x1a4261)
-textBlocks('DAVIS LIBRARY',227,5.95,277.57,.26,white,1)
+
 lift=altitude(33,1544)
 ring(33,-6,1544,60,23,0xb6a181,24)
 for(let i=0;i<24;i++){let a=i*PI/12;box(33+59*sin(a),2,1544+59*cos(a),13,12,4,0x446477,a)}
@@ -681,7 +692,12 @@ let shade=i===4?0x10100a:i%2?0:0x060907
 box(x+u*s*(hsh===1?.68:1.12),(i===4?5.64+hsh*.34:3+rand()*1.5)*s,z+v*s,(2.7+rand()+.22*hsh)*s,(hsh===1?4.8:3.16)*s,(hsh===1?2.4:3.35)*s,c+shade)}foliage=false;treeCode=0
 }
 grove(3,-100,2.7)
-for(let [x,z] of trees)if(x>-1870&&x<1870&&z>-1640&&z<2440&&hypot(x,z)>10&&hypot(x-3,z+100)>6&&!solid(x,z)&&hypot(x-43,z-637)>75)grove(x,z,.82+rand()*.94)
+for(let [x,z] of trees)if(x>-1870&&x<1870&&z>-1640&&z<2440&&hypot(x,z)>10&&hypot(x-3,z+100)>6&&!solid(x,z)&&hypot(x-43,z-637)>75){
+ const pitTree=abs(x-130)<16&&abs(z-294)<5,scale=.82+rand()*.94
+ if(pitTree)lift=altitude(130,294)-1.02
+ grove(x,z,pitTree?1.61:scale)
+ if(pitTree)lift=null
+}
 for(let s of [-1,1]){
 for(let z of [-66,-41,-18,9,93,130,168,201,230,255]){
 let X=s*10+(z>30?5:0)
@@ -761,7 +777,7 @@ const featured=14,mainCount=313,shopCount=478,stopCount=627
 function clearLine(X,Z,A){for(let k=0;k<=12;k++)if(hit(X-k*.5*sin(A),Z+k*.5*cos(A)))return false;return true}
 const doorUse=new Set()
 for(let [n,typ,X,Z,a] of entryData){
-if(/Wilson Library|South Building|Dean E. Smith|Bell Tower|House Undergraduate/.test(n)||n==='Lenoir Hall'&&Z>269||n==='UNC Student Stores'&&Z<310||n.includes('Davis Library')&&Z<232)continue
+if(n==='Graham Student Union'&&X<179||/Wilson Library|South Building|Dean E. Smith|Bell Tower|House Undergraduate/.test(n)||n==='Lenoir Hall'&&Z>269||n==='UNC Student Stores'&&Z<310||n.includes('Davis Library')&&Z<232)continue
 let scale=typ==='main'?1.06:typ==='home'?.55:.76
 lift=altitude(X,Z)
 for(let [w,h,d,c] of [[3.5,4,.56,cream],[3.17,3.75,.63,0x483529],[2.72,3.28,.69,0x39516a],[.13,3.4,.76,wood]])box(X,0,Z,w*scale,h*scale,d,c,-a)
@@ -792,7 +808,12 @@ let w=39-2*i,d=18-2*i
 for(let s of [-1,1]){
 box(130,-1.28,294+s*d/2,w+1,1.31-.21*i,1.03,0xb16e4d)
 box(130+s*w/2,-1.28,294,1.03,1.31-.21*i,d,0xb16e4d)}}
-box(130,-1.23,294,31,.21,10,0xc17c5b);lift=null
+box(130,-1.23,294,31,.21,10,0xb57251)
+for(let i=0;i<5;i++)for(let j of [-1,1]){
+let W=39-2*i,D=18-2*i
+box(130,.022-.21*i,294+j*(D/2-.46),W,.021,.089,0xd19371)
+box(130+j*(W/2-.46),.022-.21*i,294,.089,.021,D-.77,0xd19371)}
+lift=null
 // Local axes are tangential to the front wall, +Z points outdoors.
 function facade(X,Z,A){
 return (u,h,v,w,H,d,c)=>box(X+u*cos(A)+v*sin(A),h,Z+v*cos(A)-u*sin(A),w,H,d,c,A)}
@@ -859,7 +880,7 @@ flowerbed(4+j*10,52,0,6.7,2.2,0)
 for(let k of [45,200,279])gardenBench(6+j*22,k,-j*PI/2)
 for(let u of [-1,1])flowerbed(9.6+j*9,420+u*14,0,10,1.44,1)
 flowerbed(130+j*14,282,0,8,1.6,2)
-flowerbed(130+j*14,306,0,8,1.6,1)}
+flowerbed(109+j*0.15,306.5+j*2.5,PI/2,4.7,1.42,1)}
 for(let X=-285;X<45;X+=24)for(let j of [-1,1]){
 let Z=-289-.018*X+j*7.6
 if(!solid(X,Z))flowerbed(X,Z,.018,3,1.22,(j+1)/2)}
@@ -1069,52 +1090,232 @@ B(u+j*.21,.89,v+.43,.057,.71,.08,cream)}}
 function rail(B,u,v,n){
 for(let i of [0,n/2,n])B(u,.04,v+i,.073,.98,.073,metal)
 B(u,1,v+n/2,.084,.09,n+.11,metal)}
-let B=facade(127.58,269.74,0)
+// The Pit. Coordinates follow the existing building edges. Heights are visual estimates.
+const limestone=0xd6c9b6,frame=0xeee5cf,bronze=0x354448,reflect=0x486475,shade=0x203340,redbrick=0x995441
+let B
+function mullions(F,u,y,v,w,h,n,edge=bronze){
+ F(u,y,v,w,h,.22,shade)
+ for(let j=0;j<n;j++){
+ const a=u-w/2+(j+.5)*w/n
+ F(a,y+.1,v+.13,w/n-.08,h-.19,.08,[0x4b6977,0x3f5869,0x537182,0x334f60][(j+4+Math.floor(y))%4])
+ F(a,y+h*.75,v+.18,w/n,.065,.05,edge)
+ }
+ for(let j=0;j<=n;j++)F(u-w/2+j*w/n,y,v+.19,.094,h,.085,edge)
+ for(let d of [0,h])F(u,y+d,v+.19,w+.12,.11,.13,edge)
+}
+function swing(F,u,v){
+ for(let j of [-1,1]){
+ const x=u+j*.6
+ F(x,-.09,v,1.2,2.94,.19,bronze);F(x,.22,v+.12,1.03,2.51,.085,0x334d59)
+ F(x,1.07,v+.17,1.09,.07,.08,limestone);F(u+j*.17,.92,v+.23,.056,.62,.08,ivory)
+ }}
+function sign(F,word,u,y,v,s,c){
+ for(let i=0;i<word.length;i++)for(let j=0;j<5;j++)for(let k=0;k<3;k++)
+ if((alphabet[word[i]]?.[j]||0)&(4>>k))F(u+(i*4+k-2*word.length+1)*s,y+(4-j)*s,v,s*1.02,s*1.02,.065,c)
+}
+function lineRail(F,u,v,n){
+ for(let j=0;j<=10;j++)F(u,-.05,v+j*n/10,.048,1.04,.047,bronze)
+ for(let y of [.17,1])F(u,y,v+n/2,.078,.064,n+.07,bronze)
+}
+// Lenoir, narrow side doors with a wider central pair, recessed transoms and stone panels.
 lift=altitude(127.58,269.66)
-B(0,-.42,.05,8.35,9.72,.38,0x995441)
+B=facade(127.58,269.72,.009)
+B(0,-.46,.01,8.29,10.63,.39,redbrick)
+for(let j=-1;j<2;j++){
+ let u=j*2.65,w=j===0?2.24:1.44
+ B(u,.1,.25,w+.23,4.21,.15,0x6c392f)
+ B(u,.17,.36,w,3.95,.08,shade)
+ for(let k=0;k<(j?1:2);k++){
+ let a=u+(j?0:(k-.5)*1.11),d=j?1.34:1.06
+ B(a,.22,.45,d,2.76,.12,frame)
+ B(a,1.15,.53,d-.24,1.62,.06,0x283e4b)
+ B(a,.39,.53,d-.23,.62,.06,0xdad4c9)
+ B(a+(j?-.4:(k?-.35:.35)),1.16,.6,.054,.49,.08,bronze)}
+ B(u,3.03,.46,w,.08,.08,frame)
+ for(const s of [-1,1])B(u+s*w*.34,3.1,.45,.042,1.01,.06,bronze)
+ for(let k=-3;k<=3;k++)B(u+k*w/7,4.24,.36,w/7-.016,.31+(.09-.03*abs(k)),.22,0x864332)
+ B(u,4.76,.28,1.26,.54,.17,limestone);B(u,4.83,.38,1.04,.4,.06,0xc6b8a2)
+ B(u,5.88,.32,1.47,2.94,.18,frame);B(u,6,.45,1.29,2.68,.106,reflect)
+ for(let k=-1;k<=1;k++)B(u+k*.319,6,.53,.045,2.7,.055,frame)
+ for(let k=1;k<7;k++)B(u,6+k*.38,.53,1.3,k===4?.094:.043,.05,frame)
+ B(u,5.78,.32,1.76,.15,.54,ivory)
+}
+for(let j of [-1,1]){
+ for(let h of [.18,.49,.81])B(j*3.98,h,.46,.45,.18,.33,limestone)
+ B(j*1.42,2.84,.59,.14,.43,.41,bronze);B(j*1.42,2.87,.83,.18,.37,.17,0xffedb8)
+}
+for(let j of [-1,1]){B(j*4.02,-.3,.3,.35,10.1,.44,redbrick);lineRail(B,j*3.95,.55,2.26)}
+B(0,9.52,.32,8.69,.27,.7,ivory)
+B(0,9.83,.19,8.94,.26,1.1,frame)
+gable(B,0,10,-1.56,8.51,1.65,4.22,redbrick)
+for(let k=-14;k<=14;k++)B(k*.29,9.36,.58,.135,.2,.23,ivory)
+for(let k=0;k<3;k++)B(0,-.22,1.78-k*.36,8.28,.315+k*.095,2.65-k*.68,limestone)
+for(let [u,z,w] of [[-6.91,266,5.51],[6.4,265.88,4.38],[18.38,265,19.77]]){
+ const F=facade(127.58+u,z,.016)
+ F(0,9.49,.2,w,.33,.46,limestone);F(0,9.89,.18,w,.25,.65,frame)
+ for(let j=0;j<w-.4;j+=.44)F(j-w*.5+.28,9.31,.36,.18,.22,.18,ivory)
+}
+lift=null
+// Student Stores. The sign follows the rotated canopy so its ends stay on the fascia.
+lift=altitude(134.38,306.68);B=facade(134.38,306.68,PI+.026)
+mullions(B,0,-.19,.47,38,4.39,24)
+B(0,4.14,.26,38.6,8.45,.93,0xdcd6c7)
+for(let j of [-1,1]){
+ for(let k=0;k<4;k++){
+ let u=j*(11.8+2.02*k)
+ B(u,4.52,.82,.77,7.71,.23,bronze)
+ B(u+.16,4.5,1.04,.16,7.98,.49,ivory)
+ }
+ for(let k of [1.28,3.88])swing(B,j*k,.92)
+}
+for(let j of [-1,1])mullions(B,j*5.12,4.76,1.59,9.67,7.38,6,frame)
+B(0,4.7,1.58,.65,7.54,.74,frame)
+for(let y of [7.85,10.06,12.21])B(0,y,1.89,20.2,.126,.22,ivory)
+B(0,4.12,1.4,38.64,.44,4.1,ivory);B(0,4.04,3.48,38.7,.58,.21,frame)
+sign(B,'STUDENT STORES',0,4.11,3.63,.087,0x263e4e)
+for(let j of [-1,1])for(let u of [6,11.5,17])B(j*u,-.36,2.93,.27,4.53,.31,frame)
+for(let j of [-1,1]){
+ for(let k=0;k<4;k++){
+ let u=j*(8.4+k*2.46)
+ B(u,.14,.78,2.28,.29,.37,bronze)
+ for(let a=-1;a<=1;a++){
+ let c=[0x88c5eb,0xe4ebdf,0x254c73][a+1],v=u+a*.64
+ B(v,.61,.79,.42,.56,.08,c);B(v,1.02,.79,.68,.18,.08,c)
+ B(v,1.05,.85,.19,.066,.03,white)
+ B(v,.44,.76,.042,.17,.05,bronze)}
+ B(u,2.55,.86,1.2,.052,.13,0xffefbc)
+ }
+ const u=j*7.25
+ B(u,0,2.7,.97,1.46,.18,ivory);B(u,.17,2.82,.8,1.16,.08,j>0?0x589dc1:0x1c5376)
+ for(let y of [.56,.73,1.08])B(u,y,2.87,.59,.06,.04,white)
+ B(u,.02,2.77,1.12,.11,.85,metal)
+}
+// R.B. House, coffered underside, square columns and projecting side walls
+lift=altitude(77.47,282.55);B=facade(77.47,282.55,PI+.009)
+mullions(B,0,-.25,.48,17.7,4.87,11);swing(B,0,.94)
+B(0,4.75,3.62,18.05,.48,8.88,ivory)
+for(let i=-6;i<=6;i++)B(i*1.4,4.43,3.76,.155,.34,8.65,0xb5ad9d)
+for(let i=0;i<6;i++)B(0,4.45,1.28+i*1.32,17.85,.31,.16,0xbfb7a9)
+for(let j of [-1,1]){
+ for(let v of [2,6.91]){
+ B(j*6.56,-.55,v,.51,5.11,.51,limestone)
+ B(j*6.56,4.22,v,.83,.33,.84,ivory)}
+ lineRail(B,j*3.37,1.19,5.51)}
+B(0,4.56,8.09,18.07,.75,.23,frame)
+sign(B,'R B HOUSE UNDERGRADUATE LIBRARY',0,4.72,8.247,.084,0x263e4e)
+for(let x of [54.8,99.1]){
+ const F=facade(x===54.8?55.1:99.42,308.5,x===54.8?-PI/2-.011:PI/2-.011)
+ F(0,4.3,.18,51.88,9.06,.56,0xd5cdbc)
+ for(let k=-9;k<=9;k++){
+ F(k*2.69,4.55,.51,.72,8.44,.23,bronze)
+ F(k*2.69+.29,4.42,.61,.15,8.74,.5,frame)
+ F(k*2.69,8.69,.65,.69,.13,.17,limestone)}
+ F(0,13.01,.38,52.11,.52,1.15,frame)
+}
+B(0,4.52,.07,43.9,8.73,.92,0xd9d2c5)
+for(let k=-8;k<=8;k++){
+ B(k*2.54,4.9,.58,.79,8.14,.29,bronze);B(k*2.54-.28,4.73,.71,.13,8.34,.59,frame)
+ B(k*2.54,8.65,.78,.78,.13,.11,ivory)}
+B(0,12.99,.45,44.13,.49,1.4,frame)
+lift=null
+for(let [x,z] of [[83.8,274.2],[71.2,274.2]])lowWall(x,z,.01,9)
+for(let j of [-1,1]){
+ let u=77.5+8.73*j,v=273.37
+ B=facade(u,v,0)
+ for(let k=-1;k<=1;k++){
+ for(let t of [-1,1])B(k*.89,.01,t*.47,.065,.91,.07,metal)
+ B(k*.89,.91,0,.074,.08,1,metal)}
+ for(let k of [0,1]){
+ let t=k*.89-.17
+ for(let h of [-1,1])for(let q=0;q<12;q++)B(t,.42+.32*sin(q*PI/6),h*.56+.32*cos(q*PI/6),.063,.155,.165,0x20292e)
+ B(t,.46,0,.07,.13,1.16,k?0x8ac6df:0xb24b38);B(t,.4,-.46,.075,.77,.08,metal)
+ B(t,1.1,-.46,.43,.07,.09,metal);B(t,.48,.36,.08,.46,.08,metal);B(t,.91,.36,.16,.095,.31,metal)}
+}
+// Davis Library west plaza, masonry spandrels, high strip windows and the projecting stair volume
+lift=altitude(179.65,230)
+B=facade(179.65,230,0)
+mullions(B,0,-.26,.28,7.69,7.18,6)
+for(let j of [-1,1])swing(B,j*1.27,.83)
+B(0,3.3,.67,7.81,.34,.94,bronze)
+for(let j of [-1,1])B(j*3.88,-.5,1.55,.86,7.58,3.6,redbrick)
+B(0,6.91,1.52,8.58,.53,3.78,redbrick)
+B=facade(183.66,245.7,-PI/2-.009)
+B(0,-1.3,-.01,31.33,27.82,.56,redbrick)
 for(let j=-1;j<=1;j++){
-let u=j*2.56
-B(u,0,.31,2.15,4.08,.25,ivory)
-B(u,2.89,.49,1.88,.99,.12,0x263646)
-for(let k of [-1,1]){
-B(u+.48*k,.07,.48,.91,2.75,.16,white)
-B(u+.48*k,.57,.59,.703,1.98,.062,glass)
-B(u+.48*k,1.31,.63,.78,.064,.08,metal)}
-B(u,5.27,.32,1.27,2.86,.28,cream);B(u,5.39,.49,1.07,2.61,.1,0x304757)
-B(u,5.4,.56,.049,2.61,.05,cream)
-for(let t=1;t<=5;t++)B(u,5.38+t*.43,.56,1.09,.048,.046,cream)
-B(u,5.18,.41,1.54,.15,.57,ivory)}
-for(let j of [-1,1]){B(j*4.02,-.43,.39,.49,9.67,.48,0xb06c51);rail(B,j*3.95,.7,2.24)}
-B(0,8.84,.35,8.85,.33,.79,ivory)
-gable(B,0,9.11,-1.56,8.61,1.91,4.4,0x985942)
-for(let k=-12;k<=12;k++)B(k*.34,8.69,.65,.15,.18,.24,cream)
-for(let k=0;k<3;k++)B(0,k*.092,1.78-k*.36,8.28,.095,2.65-k*.68,ivory)
-lift=altitude(134.38,306.68)
-B=facade(134.38,306.68,PI-.026)
-curtain(B,37.8,4.35,23,.45)
-B(0,4.41,.23,38.5,9.37,.99,0xddd7c8)
+ let u=10*j
+ mullions(B,u,-.69,.43,8.67,3.49,5)
+ for(let k=-1;k<=1;k++)mullions(B,u+k*3,3.53,.42,2.53,3.35,1)
+ for(let y=8.6;y<26;y+=3.18){
+ B(u,y,.38,8.9,.81,.26,0x2d3740)
+ for(let t=-5;t<=5;t++)B(u+t*.8,y,.53,.084,.84,.16,0xc89b7c)
+ B(u,y+.81,.45,9.05,.08,.29,limestone)
+ }}
+for(let j of [-1,1])B(j*5,-1,.48,.71,27.58,.88,redbrick)
+B=facade(174,267.7,-PI/2-.012)
+for(let q=0;q<4;q++){
+ B(0,q*6.26+1,.04,7,5.22,.33,redbrick)
+ B(0,q*6.26+1.4,.32,5.76,4.32,.22,0xcabca7)
+ for(let y=0;y<4;y++)B(0,q*6.26+1.92+y*1.02,.46,5.76,.036,.04,0xb3a491)}
+for(let u of [-3.31,3.31])B(u,-.91,.27,.58,27.57,.81,redbrick)
+for(let x of [180.22,195.72,211.68,227.42,243.08]){
+ let z=271.25-(x-180)*.012
+ const F=facade(x,z,.012)
+ for(let y=0;y<4;y++){
+ F(0,1+y*6.23,.05,11.93,5.83,.59,redbrick)
+ F(0,1.46+y*6.23,.42,9.63,4.81,.24,0xcfc1aa)
+ F(0,6.26+y*6.23,.41,9.87,.15,.35,ivory)
+ }
+}
+lift=null
+for(let [x,z,n] of [[181.27,251,13],[158.32,243,19],[181.44,239,6]]){
+ let B=facade(x,z,PI/2)
+ B(0,-.29,0,n,1.04,2.16,redbrick);B(0,.73,0,n+.09,.14,2.31,0xd3af98)
+ B(0,.85,0,n-.28,.07,1.98,0x503728)
+ for(let j=0;j<n-1;j++){
+ B(j-(n-2)/2,.88,0,1.1,.38+.13*(j%3),1.64,j%2?0x406b39:0x578448)
+ B(j-(n-2)/2,.91,.18,.84,.53+.13*(j%3),.8,0x517744)}
+ block(x,z,2.1,n)
+}
+// Union west terrace facing the Pit
+lift=altitude(177.24,303.6)
+B=facade(177.24,303.6,-1.548)
+B(0,-.93,.13,35.25,16,.68,0xd7cfba)
+mullions(B,0,-.63,.62,34.94,5.17,24)
+for(let u of [-7.17,6.13,8.91])swing(B,u,1.18)
+B(0,4.44,1.1,35.64,.44,3.21,ivory)
+for(let i=-8;i<=8;i++){
+ let x=i*2.026
+ B(x,4.86,.6,.91,8.86,.25,shade)
+ B(x,5,.75,.65,8.51,.08,0x395265)
+ for(let y of [8.1,11.7])B(x,y,.8,.84,.09,.11,bronze)
+ for(let j of [-1,1])B(x+j*.52,4.79,.76,.18,9.07,.68,limestone)}
+for(let i=-4;i<=4;i++)B(i*4.04,-.72,2.53,.34,5.26,.39,frame)
+B(0,13.53,1.42,35.77,.64,4.55,ivory)
+B(0,14.13,1.39,35.46,1.08,4.04,0x627b72)
+for(let i=-34;i<=34;i++)B(i*.51,14.17,3.46,.07,1.03,.13,0x405b52)
+B(0,15.18,1.28,36,.21,4.83,0x364d4d)
+for(let j of [-1,1]){
+ let u=j*2.11
+ B(u,5.01,1.36,3.61,7.69,.12,j>0?0x68acda:0xf6e8ce)
+ for(let y of [5.21,5.54,12.12])B(u,y,1.46,3.27,.16,.06,0x215077)
+ for(let h=0;h<4;h++)B(u,6.42+h*.29,1.46,2.27-.18*h,.097,.05,j>0?white:0x215077)
+ for(let x of [-.67,0,.67])B(u+x,8.18,1.46,.36,1.83,.09,j>0?white:0x255375)
+ B(u,10.11,1.46,2.53,.34,.09,j>0?white:0x255375)
+ B(u,10.43,1.46,1.65,.29,.09,j>0?white:0x255375)
+}
+lift=null
+for(let [x,z] of [[167.25,302],[167.71,315.8],[161.35,315.7]]){
+ lift=altitude(x,z);let B=facade(x,z,.19)
+ for(let j of [-1,1])for(let t of [-1,1]){
+ let u=j*1.11,v=t*.44
+ B(u,0,v,.07,.51,.065,bronze);B(u,.48,v,.47,.084,.47,limestone)
+ B(u+j*.2,.52,v,.067,.53,.44,metal)}
+ B(0,0,0,.23,.86,.23,bronze);B(0,.82,0,1.59,.094,1.53,ivory);B(0,.9,0,.08,2.13,.08,bronze)
+ for(let j=0;j<6;j++)B(0,2.41+j*.105,0,3.26-.51*j,.115,3.26-.51*j,j===0?0xd3b687:0xf5e5c6)
+ block(x,z,2.35,1.41)
+}
+lift=null
 
-// Upper storey glazing sits above the shaded arcade.
-let upper=(x,y,z,...r)=>B(x,y+4.7,z,...r)
-curtain(upper,23.3,7.95,12,1.48)
-for(let j of [-1,1]){portal(B,j*4.25,1.69)
-for(let k=0;k<3;k++)B(j*(13.5+2.2*k),4.63,.86,.35,8.94,.86,cream)}
-B(0,4.12,2.05,38.5,.47,4.96,ivory)
-B(0,4.58,4.42,19,1.25,.28,0x244360)
-textBlocks('STUDENT STORES',134.5,4.89,302.02,.137,white,-1)
-for(let j=-4;j<=4;j++)B(j*4.31,-.26,4,.24,4.47,.27,ivory)
-lift=altitude(77.47,282.55);B=facade(77.47,282.55,PI-.015)
-curtain(B,17,4.76,11,.43);portal(B,0,.86)
-B(0,4.59,3.77,17.6,.5,8.64,ivory)
-for(let j of [-1,1]){B(j*7.97,-.5,7.5,.34,5.17,.34,white);rail(B,j*3.21,1.3,6.12)}
-for(let j=-6;j<=6;j++)B(j*1.31,4.31,3.8,.13,.3,8.54,0xb8b7ae)
-textBlocks('HOUSE LIBRARY',77.57,4.69,274.29,.073,metal,-1)
-lift=null;lowWall(84.1,275.4,.01,10)
-lift=altitude(179.65,230);B=facade(179.65,230,0)
-curtain(B,7.68,6.68,6,.36);portal(B,0,.9)
-for(let j of [-1,1])B(j*3.87,-.4,1.53,.83,7.41,3.62,0x984931)
-B(0,6.37,1.49,8.57,1.08,3.84,0xa8583c)
-textBlocks('DAVIS LIBRARY',179.65,6.62,233.48,.106,white,1)
 lift=altitude(47.46,183.43);B=facade(47.46,183.43,-PI/2)
 B(0,-.32,.4,7.1,9.02,.78,ivory)
 arch(B,0,3.61,.93,4.36,2.05)
@@ -1137,11 +1338,15 @@ B(j*w*.47,H+4.28,j*14,1.56,.23,1.56,ivory)
 B(j*w*.47,H+4.5,j*14,1.34,.18,1.34,roof)}
 for(let v of [-21.77,21.77])gable(B,0,H-.12,v,w-.62,2.44,.43,0xb37864)}
 lift=null
-for(let [u,v] of [[113.7,291.3],[145.6,297.6]]){
-let ground=altitude(u,v)
-lift=ground-1.02
-ring(u,0,v,2.25,.37,0x88523f,16);ring(u,.34,v,2.29,.12,0xc48762,16);ring(u,.46,v,1.92,.04,0x60442d,16)
-grove(u,v,1.42);lift=null}
+for(let [u,v] of [[121.5,294.7],[137.6,294.5]]){
+lift=altitude(130,294)-1.02
+ring(u,.018,v,1.93,.035,0x593e2f,12)
+for(let k=0;k<16;k++){
+let t=k*PI/8
+box(u+1.99*sin(t),.013,v+1.99*cos(t),.77,.085,.15,0xb6805b,t)
+box(u+.52*sin(t),.03,v+.52*cos(t),.32,.16,.98,wood,t)}
+lift=null}
+
 }
 
 {
@@ -1282,14 +1487,14 @@ let mapTex=g.createTexture();g.activeTexture(g.TEXTURE2);g.bindTexture(T,mapTex)
 g.generateMipmap(T);g.uniform1i(uniform('contact'),2);g.activeTexture(g.TEXTURE0);sheet.width=sheet.height=1}
 
 // Per-building exterior studies. Local +z is the outward normal.
-const studies={"23": [10, 625, "沿街悬挑的浅色混凝土楼层、连续窄竖鳍和深色长窗"], "65": [1049, 93, "面向草坪的通高石柱廊、深檐和砖墙"], "22": [9, 295, "浅色抹灰、中央高出两翼的檐口和细长窗"], "101": [1459, 627, "棕砖立面、浅石门框、深色双门和中央扶手"], "146": [1635, 621, "灰色斜屋顶、矮石门冠、白色腰线和砖烟囱"], "109": [1490, 603, "浅米色水平体块、窄带窗与转角玻璃"], "121": [1532, 151, "拱形大扇窗、白石门套、竖向壁柱与宽台阶"], "21": [8, 160, "红砖侧翼和悬挑的深色玻璃盒"], "15": [2, 154, "高耸红砖门楼、浅色折面屋顶和三列小窗"], "28": [15, 213, "跨越入口的浅石横梁、深拱和上方玻璃窗"], "96": [1406, 36, "浅色方柱与通高深玻璃凹口"], "156": [1663, 204, "深色玻璃、竖向百叶、屋面格栅和悬挑框"], "183": [2183, 618, "浅色木墙、黑百叶、低坡屋顶与廊柱"], "223": [2456, 45, "浅色长檐、细柱与下层通透玻璃"], "225": [2459, 203, "浅石基座、中央三角顶和拱门"], "257": [3383, 481, "深砖墙、长条玻璃门厅与发光门楣"], "262": [3389, 233, "银灰横带、蓝灰玻璃幕墙和落客雨棚"], "297": [3763, 197, "砖色方楼、垂直石饰带与挑檐"], "301": [3767, 505, "长条楼层线及两层高的中央凹口"], "305": [3771, 506, "米色石材、深色屋檐和窄横窗"], "58": [902, 167, "深色百叶窗、陡山墙及双烟囱"], "186": [2205, 168, "通高六柱廊、中央老虎窗及窄门楣"], "187": [2208, 169, "长柱廊上方白栏杆、三扇老虎窗和高烟囱"], "191": [2233, 170, "深檐柱廊、突出烟囱与小窗"], "195": [2283, 210, "端部山墙与半圆形扇窗"], "196": [2284, 184, "中央圆窗、浅色门框和首层砖拱"], "197": [2286, 187, "中央浅色山花、深色小门冠及拱窗"], "200": [2322, 172, "方形老虎窗、椭圆气窗和窄门廊"], "201": [2335, 185, "双烟囱、砖拱、石砌矮墙"], "202": [2337, 182, "双圆柱托起的半圆门篷和弧形栏杆"], "203": [2338, 209, "突出三角山墙、圆气窗与砖阶"], "205": [2342, 171, "密排老虎窗与低矮绿篱"], "206": [2346, 183, "砖山墙中央小圆窗与浅色门冠"], "209": [2363, 173, "屋檐小窗成排、成对竖窗和石门套"], "210": [2371, 178, "矮砖山墙、菱形装饰和窄门套"], "212": [2376, 174, "角部竖向砖柱与成对窄窗"], "213": [2395, 179, "低山花、白色腰线和宽石门套"], "214": [2418, 175, "中央三角顶、挑台栏杆与屋顶小窗"], "215": [2419, 186, "菱形白饰、红砖山墙和拱形门窗"], "274": [3452, 208, "端部圆形气窗及通长白色檐边"], "275": [3543, 207, "高层内角、浅色平雨棚和纤细立柱"], "276": [3549, 486, "浅色竖向楼梯间与通透入口"], "278": [3563, 483, "高出屋面的砖塔、浅色横带及架空入口"], "279": [3572, 487, "中央方形楼梯塔、成对窗和下层柱廊"], "280": [3579, 484, "内院浅色腰线及成对竖窗"], "282": [3587, 489, "角部砖塔、深色檐口及砖柱"], "283": [3593, 485, "内院连续外廊与金属栏杆"], "284": [3608, 488, "深内角浅色雨棚及细柱"]},lookouts={}
+const studies={"11": [2391, 298, "红砖高墙上层的窄横窗带、下层宽窗和向外突出的楼梯塔"], "14": [0, 139, "深挑的方格雨棚、细长竖窗和门外的石墙与车架"], "133": [1564, 49, "红砖三角山花、三扇高窗、中央双门与两侧窄门"], "174": [1777, 46, "二楼两组大玻璃窗、浅色竖肋和店面长檐"],"23": [10, 625, "沿街悬挑的浅色混凝土楼层、连续窄竖鳍和深色长窗"], "65": [1049, 93, "面向草坪的通高石柱廊、深檐和砖墙"], "22": [9, 295, "浅色抹灰、中央高出两翼的檐口和细长窗"], "101": [1459, 627, "棕砖立面、浅石门框、深色双门和中央扶手"], "146": [1635, 621, "灰色斜屋顶、矮石门冠、白色腰线和砖烟囱"], "109": [1490, 603, "浅米色水平体块、窄带窗与转角玻璃"], "121": [1532, 151, "拱形大扇窗、白石门套、竖向壁柱与宽台阶"], "21": [8, 160, "红砖侧翼和悬挑的深色玻璃盒"], "15": [2, 154, "高耸红砖门楼、浅色折面屋顶和三列小窗"], "28": [15, 213, "跨越入口的浅石横梁、深拱和上方玻璃窗"], "96": [1406, 36, "浅色方柱与通高深玻璃凹口"], "156": [1663, 204, "深色玻璃、竖向百叶、屋面格栅和悬挑框"], "183": [2183, 618, "浅色木墙、黑百叶、低坡屋顶与廊柱"], "223": [2456, 45, "浅色长檐、细柱与下层通透玻璃"], "225": [2459, 203, "浅石基座、中央三角顶和拱门"], "257": [3383, 481, "深砖墙、长条玻璃门厅与发光门楣"], "262": [3389, 233, "银灰横带、蓝灰玻璃幕墙和落客雨棚"], "297": [3763, 197, "砖色方楼、垂直石饰带与挑檐"], "301": [3767, 505, "长条楼层线及两层高的中央凹口"], "305": [3771, 506, "米色石材、深色屋檐和窄横窗"], "58": [902, 167, "深色百叶窗、陡山墙及双烟囱"], "186": [2205, 168, "通高六柱廊、中央老虎窗及窄门楣"], "187": [2208, 169, "长柱廊上方白栏杆、三扇老虎窗和高烟囱"], "191": [2233, 170, "深檐柱廊、突出烟囱与小窗"], "195": [2283, 210, "端部山墙与半圆形扇窗"], "196": [2284, 184, "中央圆窗、浅色门框和首层砖拱"], "197": [2286, 187, "中央浅色山花、深色小门冠及拱窗"], "200": [2322, 172, "方形老虎窗、椭圆气窗和窄门廊"], "201": [2335, 185, "双烟囱、砖拱、石砌矮墙"], "202": [2337, 182, "双圆柱托起的半圆门篷和弧形栏杆"], "203": [2338, 209, "突出三角山墙、圆气窗与砖阶"], "205": [2342, 171, "密排老虎窗与低矮绿篱"], "206": [2346, 183, "砖山墙中央小圆窗与浅色门冠"], "209": [2363, 173, "屋檐小窗成排、成对竖窗和石门套"], "210": [2371, 178, "矮砖山墙、菱形装饰和窄门套"], "212": [2376, 174, "角部竖向砖柱与成对窄窗"], "213": [2395, 179, "低山花、白色腰线和宽石门套"], "214": [2418, 175, "中央三角顶、挑台栏杆与屋顶小窗"], "215": [2419, 186, "菱形白饰、红砖山墙和拱形门窗"], "274": [3452, 208, "端部圆形气窗及通长白色檐边"], "275": [3543, 207, "高层内角、浅色平雨棚和纤细立柱"], "276": [3549, 486, "浅色竖向楼梯间与通透入口"], "278": [3563, 483, "高出屋面的砖塔、浅色横带及架空入口"], "279": [3572, 487, "中央方形楼梯塔、成对窗和下层柱廊"], "280": [3579, 484, "内院浅色腰线及成对竖窗"], "282": [3587, 489, "角部砖塔、深色檐口及砖柱"], "283": [3593, 485, "内院连续外廊与金属栏杆"], "284": [3608, 488, "深内角浅色雨棚及细柱"]},lookouts={}
 {
 let saved=seed
 for(let [key,[idx,ref,note]] of Object.entries(studies)){
 const i=+key,[floor,H]=baseElev[idx],P=buildings[idx][2], [name,,u,v,angle]=sites[i]
 let X=u+5*sin(angle),Z=v-5*cos(angle),A=-angle
 let override={15:[-80.45,446.6,2.351],21:[-406.2,285.15,2.643],23:[179.45,1.92,.02255],28:[-96,290.25,PI],65:[75.63,-224.66,PI/2-.006],121:[45.94,121.32,-1.55325],156:[-156.64,478.71,1.19128],183:[428.8,-247.64,PI/2],223:[177.24,303.6,-1.548],257:[-125,684.8,2.3],262:[-248.5,940,-.53],283:[54.55,1179.06,.27]}
-Object.assign(override,{
+Object.assign(override,{11:[183.65,245.7,-1.58],133:[127.58,269.7,0],14:[77.47,282.55,PI],174:[134.38,306.68,PI+.026],
 96:[-483.9,404.55,-.553],109:[196,104.54,PI-.014],213:[342.71,368.7,-.2072],
 225:[-370.2,550.85,-2.35961],276:[324.69,1082.06,-1.91544],297:[163.3,1041.47,1.055],305:[193.9,1553.4,2.717],
 257:[-125,684.8,2.3]})
@@ -1398,10 +1603,7 @@ if(i===183){W=27.43;B(0,-.47,0,W,H+.45,.74,0xf3e6ce)
 porch(25,4.21,8,3.02);roofline(27.3,15.53,3.11,0,2);gable(B,0,4.73,1.3,6,1.99,5.74,stone)
 for(let x of [-10,-6,6,10]){windows(x,1,.45,1.51,2.45,2);for(let j of [-1,1])B(x+j*1.13,1,.51,.61,2.45,.19,0x243732)}
 door(0,.69,2,3.26)}
-if(i===223){W=34;B(0,0,.32,W,11,.89,stone)
-windows(0,0,.88,33.7,4.26,17);windows(0,5.1,.88,33.7,5.25,16)
-for(let j=-5;j<=5;j++)B(j*3.32,4.43,1.51,1.28,6.52,1.37,stone)
-cap(4.43,34.3,3.22);cap(10.78,34.5,3.17);door(-6.17,1.64,3.3)}
+if(i===223)W=35
 if(i===225){gableEnd(9.5,H-.61,2.76);steps(5.5,6);arch(B,0,1,.67,4.13,4.01);cap(6.94,8.8,1.82);for(let j of [-1,1])post(3.83*j,.7,H-.48,.57)}
 if(i===257){windows(0,dy,.73,9.42,4.31,6);door(0,1.07);B(0,dy+4.4,1,8.72,.72,1.35,0xffedb8)}
 if(i===262){W=27;ribbon(22,H,4,11,.83);modern(10.2,5.82,6,ash);B(0,5.67,4.28,12.47,.55,8.93,ash)
@@ -1509,9 +1711,9 @@ try{got=new Set(JSON.parse(localStorage.uncCarolina3||'[]'))}catch{}
 function tell(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,2500)}
 function score(){$('count').textContent='★ '+got.size+' / '+sites.length;try{localStorage.uncCarolina3=JSON.stringify([...got])}catch{}}
 score()
-function travel(i){if(menu.open)stats.play("campus_teleport",{landmark:sites[i][0]});if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();tell(name+' · 走近星星打卡')}
+function travel(i){if(pitIndex>=0)endWalk();if(menu.open)stats.play("campus_teleport",{landmark:sites[i][0]});if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();tell(name+' · 走近星星打卡')}
 const menu=$('menu')
-function openMap(big=false){clearInputs();charging=false;if(menu.open){menu.close();return}
+function openMap(big=false){if(pitIndex>=0)endWalk();clearInputs();charging=false;if(menu.open){menu.close();return}
 $('search').value='';$('atlas').hidden=big!==true;
 $('free').hidden=big!==true;$('zoom').hidden=big!==true;filter='all';$('category').value='all';if(big===true){mapZoom=1;mx=0;mz=370;paintAtlas()}results();keys={};menu.showModal();if(big!==true&&!mobile)$('search').focus()}
 $('travel').onclick=()=>openMap();$('mini').onclick=()=>openMap(true);$('close').onclick=()=>menu.close()
@@ -1652,7 +1854,7 @@ if(overlap)continue
 for(let p of near)if(p.walk){let front=(p.X-X)*S-(p.Z-Z)*C;if(front>0&&front<(bus?8:5)&&abs((p.X-X)*C+(p.Z-Z)*S)<1.27)o.pace=.02}
 cars.push(o)}
 let Y=altitude(X,Z)+.036
-if(abs(X-130)<19&&abs(Z-294)<9)Y-=min(5,Math.floor(min(20-abs(X-130),9.5-abs(Z-294))))*.21
+if(abs(X-130)<19.5&&abs(Z-294)<9)Y=altitude(130,294)+.04-min(5,Math.floor(min(20-abs(X-130),9.5-abs(Z-294))))*.21
 let ax=bus?3.31:1.42,front=altitude(X+S*ax,Z-C*ax),rear=altitude(X-S*ax,Z+C*ax)
 let slope=walker?0:clamp((rear-front)/ax*.5,-.22,.22),bank=walker?0:clamp((altitude(X+C,Z+S)-altitude(X-C,Z-S))*.5,-.15,.15)
 if(walker)Y=stepOnRamp(X,Z,Y);else Y=(front+rear)*.5+.017
@@ -2020,7 +2222,7 @@ B(0,.68,-.56,.07,.69,.088,0x304252);B(0,1.33,-.56,.96,.095,.09,0x182e3b)
 for(let j of [-1,1]){B(j*.23,.45+j*.149*sin(t),.18*cos(t)*j,.24,.13,.32,cream);B(j*.18,.54+j*.12*sin(t),.09,.24,.53,.24,0x253550)}}
 
 function board(){
-clearInputs()
+if(pitIndex>=0)endWalk();clearInputs()
 label('route',stage<0?(mobile?'步行导览':'步行导览　T'):'结束导览')
 const rc=document.querySelector?.('[data-do="ride"]'),sc=document.querySelector?.('[data-do="sky"]')
 if(rc)rc.firstChild.nodeValue=(ride?'下车':'自行车')+(mobile?'':'　B')
@@ -2039,6 +2241,7 @@ $('hour').oninput=e=>{save.hour=+e.target.value;phase(0);$('hm').textContent=$('
 for(let id of ['auto','audio','coat','season'])$(id).onclick=()=>{save[id]=id==='coat'?(save.coat+1)%5:id==='season'?(save.season+1)%4:!save[id];store();board()}
 $('choices').onclick=e=>{
 let k=e.target.closest('button')?.dataset.do;if(!k)return;book.close()
+if(k==='pitwalk')return pitWalk(0)
 if(k==='study'){stats.play();return study()};if(k==='varsity'||k==='pitview')return viewPoint(k)
 if(k==='ride'||k==='sky')return transport(k)
 if(k==='pin'){if(zone||soar||air)return tell('请在室外地面收藏');save.home=[x,z,a,p];store();return tell('已收藏当前位置')}
@@ -2060,10 +2263,13 @@ x=clamp(X,-1880,1880);z=clamp(Z,-1650,2450);a=A;air=ride=false;resetShot();landP
 function onControl(e){
 if(book.open||menu.open||e.repeat)return
 if(studyID!==null&&/^Digit[1-3]$/.test(e.code))return answerQuiz(+e.code.slice(-1)-1)
+if(pitIndex>=0&&e.code==='ArrowRight')return pitWalk((pitIndex+1)%5)
+if(pitIndex>=0&&e.code==='ArrowLeft')return pitWalk((pitIndex+4)%5)
 if(e.code==='KeyN')return study()
 if(studyID!==null&&!['KeyJ','Escape','KeyH','KeyI','KeyM','KeyG','KeyR','KeyT','KeyP'].includes(e.code))return
 if(e.code==='KeyJ'&&studyID!==null)return revealStudy()
 if(studyID!==null&&['Escape','KeyH','KeyI','KeyM','KeyG','KeyR','KeyT'].includes(e.code)){endStudy();if(['Escape','KeyH'].includes(e.code))return}
+if(e.code==='Escape'&&pitIndex>=0)return endWalk()
 if(e.code==='Escape'){if(zone)leave();else if(photo){photo=false;document.body.classList.remove('photo')}else if(soar)landPlayer();return}
 if(e.code==='KeyP'){takeShot=true;return}
 if(e.code==='KeyE')return interact()
@@ -2091,6 +2297,7 @@ if(document.hidden||menu.open||book.open||$("cwConsent").open){last=time;request
 let dt=min(.055,(time-last)/1000);last=time
 fast=max(0,fast-dt);phase(dt)
 let u=joy[0]+(keys.KeyD||0)-(keys.KeyA||0),v=joy[1]+(keys.KeyW||0)-(keys.KeyS||0)+(keys.ArrowUp||0)-(keys.ArrowDown||0)
+if(pitIndex>=0&&(u||v||soar||air||ride))endWalk()
 if(u||v||keys.Space||keys.ShiftLeft||charging)stats.play()
 a+=dt*2*((keys.ArrowRight||0)-(keys.ArrowLeft||0))
 let S=sin(a),C=cos(a),speed=dt*(air?100:soar?27:ride?keys.ShiftLeft?15:9.7:zone?4.65:keys.ShiftLeft?11.4:fast>0?9.1:5.1)/max(1,hypot(u,v))
@@ -2111,7 +2318,7 @@ for(let [j,row] of ['0001000','0011100','1111111','0111110','0011100','0110110',
 })
 let placeTitle=zone?(zone==='gym'?'Dean Dome':'Wilson · 阅览室'):x>61&&x<96&&z>409&&z<442?'Stadium Drive':hypot(x-9.6,z-420.4)<42?'Bell Tower':title
 label('place',placeTitle)
-let floor=altitude(x,z)+(hypot(x-WX,z-WZ)<2.85?.375:abs(x-130)<20&&abs(z-294)<9?-.21*min(5,max(0,Math.floor(min(20-abs(x-130),9.5-abs(z-294)))))+.04:((q)=>abs(q[0])<56&&abs(q[1])<27)(localField(x,z))?.205:.085)
+let floor=(abs(x-130)<19.5&&abs(z-294)<9?altitude(130,294):altitude(x,z))+(hypot(x-WX,z-WZ)<2.85?.375:abs(x-130)<20&&abs(z-294)<9?-.21*min(5,max(0,Math.floor(min(20-abs(x-130),9.5-abs(z-294)))))+.04:((q)=>abs(q[0])<56&&abs(q[1])<27)(localField(x,z))?.205:.085)
 for(let [U,V,D,W] of [[5,274,-1,12],[4,46,1,7.2]])if(abs(x-U)<W&&(z-V)*D>=-3&&(z-V)*D<6.8)floor=altitude(U,V)+min(1.7,.17*Math.ceil((6.8-(z-V)*D)/.61))
 if(!soar&&!air&&!zone){
 if(abs(x-127.58)<4.14&&z>269.66&&z<272.84)floor=max(floor,altitude(127.58,269.66)+.095*min(3,1+Math.floor((272.84-z)/.7)))
@@ -2131,11 +2338,25 @@ if(!air&&!first){for(let r=.4;r<R;r+=.2)if(stop(x-r*S*cos(p),z+r*C*cos(p))){R=ma
 let ratio=min(devicePixelRatio,takeShot?2:mobile?1.35:1.55,Math.sqrt((takeShot?4800000:mobile?1100000:2600000)/(innerWidth*innerHeight))),W=Math.round(innerWidth*ratio),L=Math.round(innerHeight*ratio)
 if(canvas.width!==W||canvas.height!==L){canvas.width=W;canvas.height=L}
 g.uniform1i(uniform('aerial'),air?1:0);if(!zone)shadows();g.viewport(0,0,W,L);g.clearColor(.54,.795,.986,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
-g.uniform1f(uniform('lens'),studyID!==null?clamp(1.62*W/L,.88,1.62):1.62);g.uniform1f(uniform('aspect'),W/L);g.uniform3f(uniform('eye'),x-S*R*cos(p),max(zone?.46:altitude(x-S*R*cos(p),z+C*R*cos(p))+.55,floor+y+H+R*sin(p)),z+C*R*cos(p))
+g.uniform1f(uniform('lens'),studyID!==null||pitIndex>=0?clamp(1.62*W/L,.88,1.62):1.62);g.uniform1f(uniform('aspect'),W/L);g.uniform3f(uniform('eye'),x-S*R*cos(p),max(zone?.46:altitude(x-S*R*cos(p),z+C*R*cos(p))+.55,floor+y+H+R*sin(p)),z+C*R*cos(p))
 g.uniform3f(uniform('right'),C,0,S);g.uniform3f(uniform('forward'),S*cos(p),-sin(p),-C*cos(p));g.uniform3f(uniform('up'),S*sin(p),cos(p),-C*sin(p))
 if(zone){let item=interiors[zone];draw(item.buf,item.n);namesLayer.hidden=true}
 else{drawSky();renderArea(x,z,air?570:380);annotate(S,C,R,H,floor);map()}
 draw(moving,count);if(takeShot)capture();requestAnimationFrame(frame)}
+const pitList=[133,174,223,11,14]
+let pitIndex=-1
+function pitWalk(n){if(photo&&studyID===null){photo=false;document.body.classList.remove("photo")}
+ const id=pitList[n]
+ study(id,true)
+ pitIndex=n
+ $('pitControls').hidden=false
+ $('pitLabel').textContent=(n+1)+' / 5　'+sites[id][0]
+ stats.play('pit_walk',{landmark:sites[id][0]})
+}
+function endWalk(){pitIndex=-1;$('pitControls').hidden=true}
+$('pitPrev').onclick=()=>pitWalk((pitIndex+4)%5)
+$('pitNext').onclick=()=>pitWalk((pitIndex+1)%5)
+$('pitExit').onclick=endWalk
 function viewPoint(k){
 if(k==='varsity'){travel(9);x=-227.4;z=-279.65;a=0;p=-.169;first=true}
 if(k==='pitview'){travel(5);x=127.6;z=292;a=0;p=.021}
@@ -2147,10 +2368,10 @@ function endStudy(){if(studyID!==null&&!quizAnswered)quizRun=0;
 studyID=null;$('studyPanel').hidden=true;photo=false;document.body.classList.remove('photo')
 }
 function revealStudy(){answerQuiz(-1)}
-function study(i=studyOrder[studyIndex===-1?Math.floor(Math.random()*studyOrder.length):(studyIndex+1)%studyOrder.length]){
+function study(i=studyOrder[studyIndex===-1?Math.floor(Math.random()*studyOrder.length):(studyIndex+1)%studyOrder.length],walkOnly=false){
 if(studyID!==null&&!quizAnswered)quizRun=0
 clearInputs()
-let {X,Z,A,H,W}=lookouts[i];stats.event('quiz_round',{landmark:sites[i][0]});
+let {X,Z,A,H,W}=lookouts[i];if(!walkOnly)stats.event('quiz_round',{landmark:sites[i][0]});
 travel(i)
 let chosen=null,best=-1e6,D=max(19,min(40,max(H*1.6,W*.8)))
 for(let j of [0,.16,-.16,.32,-.32,.52,-.52,.7,-.7,.93,-.93])for(let k=D;k>5;k-=2){
@@ -2175,6 +2396,11 @@ let e=min(7,W*.29)*(1-fraction)*side
 if(solid(X+(U-X)*fraction+e*cos(A),Z+(V-Z)*fraction-e*sin(A)))score-=4}}
 if(score>best){best=score;chosen=[U,V,Math.atan2(X-U,V-Z),-Math.atan2(altitude(X,Z)+H*.42-high,k)]}}
 if(chosen)[x,z,a,p]=chosen
+if(i===133){x=127.6;z=292;a=0;p=-.17}
+if(i===174){x=128.5;z=283.5;a=2.89;p=-.206}
+if(i===14){x=75;z=264;a=3.02;p=-.23}
+if(i===223){x=156.8;z=313.6;a=1.16;p=-.232}
+if(i===11){x=159;z=263;a=.96;p=-.32}
 if(i===23){x=169;z=28;a=Math.atan2(X-x,z-Z);p=-.127}
 if(i===109){x=197;z=77;a=Math.atan2(X-x,z-Z);p=-.33}
 if(i===15){x=-62;z=426;a=Math.atan2(X-x,z-Z);p=-.335}
@@ -2182,7 +2408,7 @@ if(i===21){x=-392;z=266;a=Math.atan2(X-x,z-Z);p=-.19}
 if(i===96){x=-489.9;z=414;a=Math.atan2(X-x,z-Z);p=-.31}
 if(i===297){x=174;z=1049;a=Math.atan2(X-x,z-Z);p=-.25}
 if(hit(x,z)&&chosen)[x,z,a,p]=chosen
-first=true;photo=true;document.body.classList.add('photo')
+first=true;if(walkOnly){clearTimeout(timer);$('msg').hidden=true;return}photo=true;document.body.classList.add('photo')
 studyID=i;studyIndex=studyOrder.indexOf(i)
 askQuiz(i)
 $('reveal').hidden=false;$('studyPanel').hidden=false
@@ -2222,7 +2448,7 @@ function syncLayout(){
  {
  for(const [k,t] of [['ride','自行车'],['sky','自由飞行'],['study','看建筑猜地点']]){
  let b=document.querySelector('[data-do="'+k+'"]');b.firstChild.nodeValue=t+(mobile?'':'　'+({ride:'B',sky:'X',study:'N'})[k])
- if(k==='study')b.querySelector('small').textContent=mobile?'三选一 · 48 栋建筑':'1–3 作答 · J 揭晓 · Esc 离开'
+ if(k==='study')b.querySelector('small').textContent=mobile?'三选一 · 52 栋建筑':'1–3 作答 · J 揭晓 · Esc 离开'
  }
  }
  syncHUD()
@@ -2298,7 +2524,7 @@ function answerQuiz(j){
  stats.play(j<0?'quiz_reveal':correct?'quiz_correct':'quiz_miss',{landmark:sites[studyID][0]})
  $('answers').hidden=true;$('reveal').hidden=true
  label('studyName',(j<0?'答案':correct?'答对了！':'再试试！')+' · '+sites[studyID][0])
- label('story',studies[studyID][2]+'　｜　已认出 '+quizSolved.size+'/48 · 连对 '+quizRun+' · 最佳 '+quizRecord)
+ label('story',studies[studyID][2]+'　｜　已认出 '+quizSolved.size+'/'+studyOrder.length+' · 连对 '+quizRun+' · 最佳 '+quizRecord)
  $('story').hidden=false
 }
 
@@ -2375,7 +2601,7 @@ const stats=(()=>{
  return {event,play,tick}
 })()
 
-function arrival(){let k=location.hash.slice(1);if(/^study-[0-9]+$/.test(k)&&lookouts[+k.slice(6)])return study(+k.slice(6));if(['bellview','lotview','pitview','varsity'].includes(k))return viewPoint(k);let m=location.hash.match(/^#site-(\d+)$/);if(m&&+m[1]<sites.length)travel(+m[1])}
+function arrival(){let k=location.hash.slice(1);if(/^study-[0-9]+$/.test(k)&&lookouts[+k.slice(6)])return study(+k.slice(6));if(k==='pitwalk')return pitWalk(0);if(['bellview','lotview','pitview','varsity'].includes(k))return viewPoint(k);let m=location.hash.match(/^#site-(\d+)$/);if(m&&+m[1]<sites.length)travel(+m[1])}
 addEventListener('hashchange',arrival)
 if(typeof location!=='undefined')arrival()
 requestAnimationFrame(frame)
