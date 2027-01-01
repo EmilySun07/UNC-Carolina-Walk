@@ -1,0 +1,17 @@
+# Carolina Walk · UNC Chapel Hill
+一款非官方的校园方块漫游游戏。下载并解压项目，用支持 WebGL 2 的桌面浏览器打开 `index.html`。游戏代码、样式和地图都在这个文件里，无需安装依赖。也可以在项目目录运行 `python3 -m http.server 8000`，访问 http://localhost:8000/ 。
+
+## 认楼挑战
+按 **N** 进入隐藏地名的认楼模式，按 **J** 查看楼名与外观线索，再按 **N** 换一栋，按 **Esc** 退出。打开 `references.html`，筛选「逐栋精修」可直接跳到指定建筑。照片来源链接需要联网。
+
+## 自由漫游
+WASD 移动，鼠标转向，空格跳跃，C 切换视角，V 俯瞰，G 打开地图，M 搜索地点，I 查看玩法。
+
+## 建模范围
+V7 收录 644 个地点，包含街道、广场与运动场。48 栋建筑根据照片分别调整。模型采用方块化近似，尺寸、不可见立面、植被和通行路线含推测。认楼模式会临时隐藏部分遮挡视线的树木。请勿用于实际导航。
+
+## 数据与参考
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，地图数据遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+- [ArcGIS 地图资料](https://www.arcgis.com/home/item.html?id=c09dcfac919c4b7e9d54e08ab4187114)
+- [Terrain Tiles / USGS NED](https://registry.opendata.aws/terrain-tiles/) 与 [NCFMP / NOAA](https://www.fisheries.noaa.gov/inport/item/49838)
+- [逐栋照片来源](references.html) 含 Wikimedia Commons、Clio 等外部链接。照片版权归各自权利人所有，仓库未打包照片。
