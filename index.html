@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Carolina Walk · UNC Chapel Hill · 11</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Carolina Walk · UNC Chapel Hill · 12</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#84caf9;color:white;font:600 14px system-ui;overflow:hidden}#scene{width:100%;height:100%;position:fixed;cursor:grab}#scene:active{cursor:grabbing}button,.panel,dialog{background:#102a43ed;color:white;border:2px solid #fff9;border-radius:13px;box-shadow:0 4px 0 #10253e55;font:inherit}button{padding:11px 16px;cursor:pointer}button:hover{background:#29618a}header,nav,footer,#tools{display:flex;align-items:center;gap:9px;position:fixed}header{top:22px;left:24px;padding:11px 17px 11px 12px}small{display:block;color:#a3d8ff;letter-spacing:2px;font-size:10px;font-weight:800}strong{font-size:20px}nav{right:24px;top:22px}#count{color:#ffda78}footer{bottom:22px;left:50%;transform:translateX(-50%);padding:10px 15px;white-space:nowrap;font-size:12px}kbd{background:#ecf7ff;color:#133959;padding:3px 6px;border-radius:4px;font:bold 12px monospace;box-shadow:0 2px #83b2d2}#mini{position:fixed;bottom:22px;right:24px;border-radius:50%;border:4px solid white;width:158px;cursor:pointer}#msg{position:fixed;top:18%;left:50%;transform:translateX(-50%);padding:10px 18px;white-space:nowrap;pointer-events:none}dialog{width:min(420px,94vw);padding:20px;max-height:90vh;overflow:auto;touch-action:pan-y}dialog::backdrop{background:#08223a77;backdrop-filter:blur(4px)}#list{display:grid;gap:7px;margin:16px 0;grid-template-columns:1fr 1fr}#list button{text-align:left;font-size:13px;padding:12px 9px;border:1px solid #ffffff40}#list small{letter-spacing:0;margin-top:4px;font-size:12px}#close{float:right;padding:4px 10px}p{font-size:12px;line-height:1.7;color:#bfdef4;margin:6px 0}#tools,#stick{display:none}#tools{right:14px;bottom:25px}#stick{position:fixed;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:#16314d66;border:2px solid #fffa}#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#fffd}
 @media(pointer:coarse),(max-width:690px){#tools,#stick{display:flex}footer{display:none}#mini{width:100px;top:77px;right:12px}nav{top:12px;right:10px}header{top:10px;left:10px;padding:7px;gap:4px}svg{width:32px}strong{font-size:15px}button{padding:10px}small{font-size:9px;letter-spacing:1px}#msg{top:34%;font-size:12px}}
@@ -50,7 +50,7 @@ body.photo #studyPanel:not([hidden]){visibility:visible}#studyPanel{position:fix
 <button data-do="gym">Dean Dome<small>自由投篮</small></button><button data-do="kick">Kenan Stadium<small>橄榄球射门</small></button>
 <button data-do="library">Wilson Library<small>寻找三本藏书</small></button><button data-do="town">Franklin Street<small>沿街散步</small></button>
 <button data-do="bellview">Bell Tower<small>钟楼与林荫道</small></button><button data-do="lotview">Stadium Drive<small>钟楼旁露天停车区</small></button><button data-do="pitview">The Pit<small>Lenoir 餐厅正面</small></button><button data-do="varsity">Varsity<small>剧院街景</small></button><button data-do="study">看建筑猜地点　N<small>1–3 作答 · J 揭晓 · Esc 离开</small></button><button data-do="ride">自行车　B</button><button data-do="sky">自由飞行　X</button>
-<button data-do="franklin">Franklin Street<small>剧院、咖啡店、老药房与 TOPO</small></button><button data-do="pitwalk">The Pit · 环景<small>五处建筑取景点</small></button><button data-do="pin">收藏此处</button><button data-do="home">回到收藏点</button>
+<button data-do="junction">Innovate Carolina<small>从 Franklin 下楼穿到 Rosemary</small></button><button data-do="rosemary">Junction 北门<small>从 Rosemary 往 Franklin</small></button><button data-do="franklin">Franklin Street<small>剧院、咖啡店、老药房与 TOPO</small></button><button data-do="pitwalk">The Pit · 环景<small>五处建筑取景点</small></button><button data-do="pin">收藏此处</button><button data-do="home">回到收藏点</button>
 </div>
 <section><label>时间　<output id="hm"></output></label><input id="hour" min="0" max="23.9" step=".1" type="range"><div class="row"><button id="auto"></button><button id="season"></button><button id="coat"></button><button id="audio"></button></div></section>
 <div class="row"><button id="savepic">拍照保存　P</button><button id="route">步行导览　T</button><button id="fullmap">校园全图　G</button></div>
@@ -403,6 +403,8 @@ paving(166,299,22,41,'#af6b4c')
 paving(168,253,25,51,'#ad6c4e')
 paving(100,280,28,7,'#b47154')
 paving(167,283,19,1,'#d3b398');paving(159,299,1,35,'#d3b398')
+paving(-202,-392,7.7,8.5,'#c09c7c')
+paving(-174,-298,6.4,7.2,'#bc8669')
 const surf=g.createTexture()
 g.activeTexture(g.TEXTURE1);g.bindTexture(T,surf);g.texImage2D(T,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,land)
 g.generateMipmap(T);g.uniform1i(uniform('paving'),1);g.activeTexture(g.TEXTURE0)
@@ -517,7 +519,7 @@ if(name==='Love House and Hutchins Forum')col=0xefe4cb
 if(name==='Hamilton Hall')col=0xd0baa2
 if(name==='Caldwell Hall')col=0x967362
 if(/Davie Hall$|N. C. Cancer Hospital|Carolina Basketball Museum/.test(name))col=0xc2bdaf
-baseElev[idx]=[lift,h];let edge=[];glaze(P,h,col,stone||house,l,t,r,b,name)
+baseElev[idx]=[lift,h];if(idx===1675||idx===1681)continue;let edge=[];glaze(P,h,col,stone||house,l,t,r,b,name)
 for(let i=0;i<P.length;i++){
 let [x,z]=P[i],[X,Z]=P[(i+1)%P.length],d=hypot(X-x,Z-z);if(!d)continue
 let f=.77+.22*abs((X-x)*.86+(Z-z)*.51)/d
@@ -678,7 +680,7 @@ fbBox(0,23,-66,73,.54,10.6,cream)
 for(let t of [-9,9])fbBox(68,0,t,1.4,12.5,1.4,roof);fbBox(68,12,0,2.5,11,28,roof);fbBox(66.6,13,0,.5,9,26,0x275683)
 for(let [i,line] of ['1110010111','1010100101','1010010101','1010100101','1110010111'].entries())for(let j=0;j<line.length;j++)if(line[j]==1)fbBox(66.2,20-i*1.3,(j-4.5)*1.3,.31,1.31,1.32,white)
 lift=null
-lift=null;function grove(x,z,s){if(abs(x+286)<.1&&abs(z+274.1)<.2)s=.88;if(abs(x+299.7)<.1&&abs(z+273.2)<.2){x=-305.4;s=.68}if(abs(x+120.2)<5&&abs(z+298)<1){x=-120.2+Math.sign(x+120.2)*6.08;s=min(s,.79)}
+lift=null;function grove(x,z,s){if(abs(x+175.5)<.1&&abs(z+295.8)<.2){x=-177.6;s=.73}if(abs(x+286)<.1&&abs(z+274.1)<.2)s=.88;if(abs(x+299.7)<.1&&abs(z+273.2)<.2){x=-305.4;s=.68}if(abs(x+120.2)<5&&abs(z+298)<1){x=-120.2+Math.sign(x+120.2)*6.08;s=min(s,.79)}
 if(abs(x+227.4)<7.25&&abs(z+296)<4.5){s*=.52;if(x< -227.4)x-=1.55}
 treeCode=Math.round(x+2048)+4096*Math.round(z+1700);treeBases.push([x,z,s])
 let hsh=abs(Math.floor(x*13+z*71))%5
@@ -847,6 +849,108 @@ frontage(-120.2,-301.78,1,2)
  lift=null
 }
 
+function jAxis(Z){return -174.1+(Z+301.1)*.32}
+function jInside(X,Z){return Z<=-301&&Z>=-388.72&&abs(X-jAxis(Z))<2.48}
+function jLevel(Z){
+ const flight=(z,n)=>max(0,min(n,Math.floor((z-Z)*2)+1))
+ return -4.03-.17*(flight(-334,13)+flight(-361,6)+flight(-379,9))
+}
+Object.assign(alphabet,{3:'71717',6:'45757'})
+// The two existing map footprints straddle the grade change. Heights in world space.
+{
+ lift=0
+ const ink=0x213444,teal=0x296078,oak=0xb87544,stone=0xe6ded0,gold=0xffce80
+ const B=box
+ // Outer shells, leaving the two street faces open
+ for(let [l,r,f,b,h] of [[-193.4,-170.7,-301.1,-341,9.7],[-206.45,-182,-343.5,-388.65,19.12]]){
+  B((l+r)/2,h,(f+b)/2,r-l+.22,.34,f-b+.35,ink)
+  for(let X of [l,r]){
+   B(X,-10,(f+b)/2,.24,h+10,f-b,ink)
+   for(let y=h-4;y>-10;y-=4.25){
+    B(X,y,(f+b)/2,.29,3.48,f-b,teal)
+    for(let Z=b+.2;Z<f;Z+=3.6)B(X,y,Z,.36,3.48,.13,ink)
+   }
+  }
+ }
+ B(-192.3,1,-342.2,19.8,8.8,3.1,ink)
+ B(-194.2,1,-343.56,24.5,18.2,.24,teal)
+ B(-182,1,-340.91,22.6,8.75,.22,ink)
+ for(let [Z,D,l,r,F,top,N,door] of [[-301.1,1,-193.4,-170.7,-4.03,9.7,3,-174.1],[-388.65,-1,-206.45,-182,-8.79,19.12,6,-202.116]]){
+  let mid=(l+r)/2,W=r-l,step=(top-F)/N
+  const P=(X,y,v,w,h,d,c)=>B(X,F+y,Z+D*v,w,h,d,c)
+  for(let k=0;k<N;k++){
+   let y=k*step
+   P(mid,y+step-.62,.05,W,.62,.37,ink)
+   P(mid,y+step-.16,.27,W,.13,.23,k%2?stone:oak)
+   for(let [a,b] of k?[[l,r]]:[[l,door-2.12],[door+2.12,r]]){
+    let count=Math.max(1,Math.round((b-a)/2.13)),w=(b-a)/count
+    P((a+b)/2,y-.01,0,b-a,step-.58,.2,ink)
+    for(let i=0;i<count;i++){
+     let X=a+(i+.5)*w
+     P(X,y+.24,.13,w-.12,step-1,.12,[0x386079,0x466d81,0x345367,0x527687][(i+k*3)%4])
+     P(X,y+step-1.55,.21,w,.085,.11,ink)
+     if(i%4===0)P(X-w/2,y,.2,.17,step,.32,oak)
+    }
+    if(!k)P((a+b)/2,-2,.01,b-a,2.03,.25,ink)
+   }
+  }
+  for(let j of [-1,1]){
+   P(door+j*2.15,-.2,.31,.28,4.7,.88,oak)
+   P(door+j*1.96,0,.42,.1,3.4,.17,gold)
+  }
+  P(door,3.35,.35,4.21,1.07,.95,ink)
+  P(door,3.29,1.1,5.12,.17,2.59,oak)
+  P(door,3.22,2.29,4.92,.07,.09,0xffdf93)
+  textBlocks(D===1?'JUNCTION':'136 E ROSEMARY',door,F+3.63,Z+D*.93,D===1?.115:.071,gold,D)
+  if(D<0){
+   P(-193,3.45,.36,12,1.07,.44,ink)
+   textBlocks('INNOVATE CAROLINA',-193,F+3.63,Z-.69,.148,white,-1)
+   for(let i=0;i<6;i++)P(-185+i*.46,.05,.41,.21,8.95,.63,oak)
+  }
+ }
+ // A clear through route. The three flights and furniture are interpretive.
+ for(let i=0;i<175;i++){
+  const Z=-301.25-i*.5,X=jAxis(Z),Y=jLevel(Z)
+  B(X,Y-.26,Z,5.75,.26,.502,i%2?0xd0c6b4:0xdacdb9)
+  if(jLevel(Z+.5)>Y)B(X,Y+.164,Z+.23,4,.018,.04,gold)
+  B(X,Y+4.6,Z,6,.32,.52,stone)
+  if(i%6===2)B(X,Y+4.54,Z,2.44,.08,.32,0xfffaaa)
+  for(let j of [-1,1]){
+   let U=X+j*2.76
+   B(U,Y-.4,Z,.38,5.24,.68,i%12===0?oak:stone,Math.atan(.32))
+   B(U-j*.22,Y+.23,Z,.16,.96,.58,oak,Math.atan(.32))
+   B(U-j*.25,Y+1.23,Z,.18,.08,.59,ink,Math.atan(.32))
+   if(i%12>1&&i%12<10)B(U-j*.23,Y+1.59,Z,.13,2.22,.57,i%12===6?ink:teal,Math.atan(.32))
+  }
+ }
+ for(let [Z,D,label] of [[-308,1,'ROSEMARY'],[-332,1,'ROSEMARY'],[-373,-1,'FRANKLIN'],[-353,-1,'FRANKLIN']]){
+  let X=jAxis(Z),Y=jLevel(Z)
+  B(X,Y+3.23,Z,3.86,.82,.13,ink)
+  textBlocks(label,X,Y+3.42,Z+D*.12,.092,white,D)
+  textBlocks(D===1?'FRANKLIN':'ROSEMARY',X,Y+3.42,Z-D*.12,.092,white,-D)
+ }
+ for(let [Z,D] of [[-316,1],[-375,-1]]){
+  let X=jAxis(Z)+1.85,Y=jLevel(Z)
+  B(X,Y,Z,1.18,.99,2.94,oak);B(X,Y+.99,Z,1.23,.1,3,ink)
+  B(X,Y+1.1,Z,.52,.51,.19,ink)
+  B(X,Y+1.13,Z+.1,.44,.4,.04,blue)
+  for(let k=0;k<3;k++)B(X,Y+1.1,Z-.46-k*.26,.16,.23,.16,white)
+  if(D<0){
+   for(let j=0;j<3;j++){
+    B(X-.37,Y+1.1,Z+.4+j*.26,.17,.22,.16,cream)
+    B(X-.37,Y+1.19,Z+.4+j*.26,.18,.08,.17,oak)}
+   B(X,Y+2.12,Z,1.49,.55,.1,ink);textBlocks('CAFE',X,Y+2.21,Z-.11,.075,cream,-1)}
+ }
+ for(let [Z,j] of [[-326,-1],[-346,1],[-368,-1]]){
+  let A=Math.atan(.32),P=facade(jAxis(Z),Z,A),Y=jLevel(Z)
+  P(j*2.14,Y,0,.73,.6,1.45,ink)
+  for(let k=-2;k<=2;k++)P(j*2.14,Y+.6,k*.27,.55,.37+(k%2?.21:0),.3,k%2?0x447758:0x79a359)
+ }
+ B(-202.1,-9.53,-389.14,4.45,.6,.83,stone)
+ B(-202.1,-9.55,-389.79,4.65,.45,.58,stone)
+ lift=null
+}
+
 let occupied=[]
 for(let [store,X,Z] of shops){
 let mid=-289-.018*X,dir=Z<mid?1:-1
@@ -887,6 +991,7 @@ for(let k=0;k<3;k++)box(U,2.53+.14*k,V,2.74-.77*k,.15,2.58-.73*k,k===1?cream:c)
 lift=null}}
 lift=null}
 
+sites.push(['Innovate Carolina Junction','137 E Franklin St · 创新中心南入口',jAxis(-298),-298,-Math.atan(.32)],['Innovate Carolina Junction','136 E Rosemary St · 创新中心北入口',jAxis(-392),-392,PI-Math.atan(.32)])
 const featured=14,mainCount=313,shopCount=478,stopCount=627
 function clearLine(X,Z,A){for(let k=0;k<=12;k++)if(hit(X-k*.5*sin(A),Z+k*.5*cos(A)))return false;return true}
 const doorUse=new Set()
@@ -1828,7 +1933,7 @@ try{got=new Set(JSON.parse(localStorage.uncCarolina3||'[]'))}catch{}
 function tell(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,2500)}
 function score(){$('count').textContent='★ '+got.size+' / '+sites.length;try{localStorage.uncCarolina3=JSON.stringify([...got])}catch{}}
 score()
-function travel(i){if(pitIndex>=0)endWalk();if(menu.open)stats.play("campus_teleport",{landmark:sites[i][0]});if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();tell(name+' · 走近星星打卡')}
+function travel(i){if(pitIndex>=0)endWalk();if(menu.open)stats.play("campus_teleport",{landmark:sites[i][0]});if(studyID!==null)endStudy();if(zone)leave();soar=ride=false;fast=0;resetShot();if(stage>=0)startTour();let [name,,X,Z,A]=sites[i];keys={};x=i===0?WX:X-5*sin(A);z=Z+5*cos(A);a=A;p=i===0?.145:i===7?-.29:i===6?-.075:i===10?-.12:.08;y=vy=0;air=first=false;dist=6;menu.close();document.activeElement?.blur?.();if(i>=644){first=true;p=0;tell(i===644?'137 E Franklin · 直走下楼到 Rosemary':'136 E Rosemary · 直走上楼到 Franklin')}else tell(name+' · 走近星星打卡')}
 const menu=$('menu')
 function openMap(big=false){if(pitIndex>=0)endWalk();clearInputs();charging=false;if(menu.open){menu.close();return}
 $('search').value='';$('atlas').hidden=big!==true;
@@ -1852,7 +1957,12 @@ canvas.onwheel=e=>dist=max(3,min(12,dist+e.deltaY*.008))
 let stick=$('stick')
 
 
-function hit(X,Z){return solid(X,Z)||(wallGrid.get(bucket(X,Z))||[]).some(([u,v,w,d])=>abs(X-u)<w+.34&&abs(Z-v)<d+.34)}
+function hit(X,Z){
+ if(Z<=-301&&Z>=-388.72&&abs(X-jAxis(Z))<3.3){
+  const dx=X-jAxis(Z)
+  return abs(dx)>1.41&&[ -326,-346,-368 ].some(v=>abs(v-Z)<1.2)||abs(dx)>((Z> -302||Z< -387.75)?1.57:2.04)||dx>.48&&(abs(Z+316)<1.88||abs(Z+375)<1.88)
+ }
+ return solid(X,Z)||(wallGrid.get(bucket(X,Z))||[]).some(([u,v,w,d])=>abs(X-u)<w+.34&&abs(Z-v)<d+.34)}
 const m=$('mini').getContext('2d')
 function map(){
 m.setTransform(1,0,0,1,0,0);m.fillStyle='#91bd64';m.fillRect(0,0,360,360);m.translate(180,180);m.scale(3,3);m.translate(-x,-z)
@@ -1885,8 +1995,8 @@ atlas.onclick=e=>{let b=atlas.getBoundingClientRect(),X=((e.clientX-b.left)/b.wi
 $('zoom').onclick=()=>{mapZoom=mapZoom===1?4:mapZoom===4?10:1;mx=mapZoom===1?0:x;mz=mapZoom===1?370:z;paintAtlas()}
 function results(){
 const list=$('list');list.innerHTML=''
-let query=search.value.toLowerCase().trim()
-let hits=sites.map(([n,c,X,Z],i)=>({n,c,i,d:Math.round(hypot(x-X,z-Z))})).filter(({n,c,i})=>(n+' '+c).toLowerCase().includes(query)&&(filter==='all'||filter==='near'||filter==='todo'&&!got.has(i)||filter==='bus'&&i>=shopCount&&i<stopCount||filter==='town'&&i>=mainCount&&i<shopCount||filter==='campus'&&i<mainCount))
+let query=search.value.toLowerCase().trim().replace('innovation carolina','innovate carolina')
+let hits=sites.map(([n,c,X,Z],i)=>({n,c,i,d:Math.round(hypot(x-X,z-Z))})).filter(({n,c,i})=>(n+' '+c).toLowerCase().includes(query)&&(filter==='all'||filter==='near'||filter==='todo'&&!got.has(i)||filter==='bus'&&i>=shopCount&&i<stopCount||filter==='town'&&(i>=644||i>=mainCount&&i<shopCount)||filter==='campus'&&i<mainCount))
 if(filter==='near')hits.sort((a,b)=>a.d-b.d)
 for(let {n,c,i,d} of hits){
 let b=document.createElement('button');b.textContent=(got.has(i)?'★ ':'')+n
@@ -2358,7 +2468,7 @@ $('hour').oninput=e=>{save.hour=+e.target.value;phase(0);$('hm').textContent=$('
 for(let id of ['auto','audio','coat','season'])$(id).onclick=()=>{save[id]=id==='coat'?(save.coat+1)%5:id==='season'?(save.season+1)%4:!save[id];store();board()}
 $('choices').onclick=e=>{
 let k=e.target.closest('button')?.dataset.do;if(!k)return;book.close()
-if(k==='franklin')return franklin(0);if(k==='pitwalk')return pitWalk(0)
+if(k==='junction')return travel(644);if(k==='rosemary')return travel(645);if(k==='franklin')return franklin(0);if(k==='pitwalk')return pitWalk(0)
 if(k==='study'){stats.play();return study()};if(k==='varsity'||k==='pitview')return viewPoint(k)
 if(k==='ride'||k==='sky')return transport(k)
 if(k==='pin'){if(zone||soar||air)return tell('请在室外地面收藏');save.home=[x,z,a,p];store();return tell('已收藏当前位置')}
@@ -2428,7 +2538,7 @@ let near=Infinity,title=''
 if(!zone)sites.forEach(([name,cn,U,V],i)=>{
 let r=hypot(x-U,z-V)
 if(r<near){near=r;title=name}
-if(pitIndex>=0||r>35||got.has(i)||photo||air||soar||takeShot)return
+if(i>=644&&r>1.65&&r<8||jInside(x,z)||pitIndex>=0||r>35||got.has(i)||photo||air||soar||takeShot)return
 if(!air&&r<1.65){got.add(i);stats.event('campus_star',{landmark:sites[i][0]});score();tell(got.size===sites.length?'★ 你已集齐全部校园星星！':'★ 已打卡 · '+name);return}
 let h=altitude(U,V)+(i===5?.77:i===0?1.94:1.7)+.15*sin(time*.003),angle=time*.003
 for(let [j,row] of ['0001000','0011100','1111111','0111110','0011100','0110110','0100010'].entries())for(let k=0;k<7;k++)if(row[k]==1)box(U+(k-3)*.16*cos(angle),h-j*.16,V-(k-3)*.16*sin(angle),.163,.165,.24,j<3?0xffe258:0xffb61b,angle)
@@ -2440,7 +2550,9 @@ for(let [U,V,D,W] of [[5,274,-1,12],[4,46,1,7.2]])if(abs(x-U)<W&&(z-V)*D>=-3&&(z
 if(!soar&&!air&&!zone){
 if(abs(x-127.58)<4.14&&z>269.66&&z<272.84)floor=max(floor,altitude(127.58,269.66)+.095*min(3,1+Math.floor((272.84-z)/.7)))
 if(abs(z-183.43)<3.32&&x>41.72&&x<47.46)floor=max(floor,altitude(47.46,183.43)+.14*min(5,1+Math.floor((x-41.72)/.68)))}
-if(!zone&&!air&&!soar)floor=stepOnRamp(x,z,floor);if(zone)floor=.025
+const inJ=!zone&&!air&&!soar&&jInside(x,z)
+if(inJ){floor=jLevel(z)+.015;label('place','Innovate Carolina Junction')}
+else if(!zone&&!air&&!soar)floor=stepOnRamp(x,z,floor);if(zone)floor=.025
 if(soar)floor=height
 if(!soar&&(!first||air)&&(air||!stop(x-S*1.3,z+C*1.3))){
 box(x,floor+.005,z,.96,.005,.64,0x756351,-a);let B=(i,h,j,w,H,d,c)=>box(x+i*C-j*S,y+floor+h,z+i*S+j*C,w,H,d,c,-a)
@@ -2451,6 +2563,7 @@ for(let [j,row] of ['1000101111','1100101000','1010101000','1001101000','1000101
 }
 visitors(time,dt);guide();weather(time);interactions(time);syncHUD();shoot(dt,time);let count=upload(moving)
 let R=air?dist*32:first?0:dist,H=air?1:streetMode?3.65:first?1.75:ride?2.86:2.55
+if(inJ){H=min(2.42,H);R=min(R,3.1);y=min(y,1.14);if(p>.18)R=min(R,1)}
 if(!air&&!first){for(let r=.4;r<R;r+=.2)if(stop(x-r*S*cos(p),z+r*C*cos(p))){R=max(.25,r-.25);break}}
 let ratio=min(devicePixelRatio,takeShot?2:mobile?1.35:1.55,Math.sqrt((takeShot?4800000:mobile?1100000:2600000)/(innerWidth*innerHeight))),W=Math.round(innerWidth*ratio),L=Math.round(innerHeight*ratio)
 if(canvas.width!==W||canvas.height!==L){canvas.width=W;canvas.height=L}
@@ -2734,7 +2847,7 @@ const stats=(()=>{
  return {event,play,tick}
 })()
 
-function arrival(){let k=location.hash.slice(1);if(/^study-[0-9]+$/.test(k)&&lookouts[+k.slice(6)])return study(+k.slice(6));if(k==='franklin')return franklin(0);if(k==='pitwalk')return pitWalk(0);if(['bellview','lotview','pitview','varsity'].includes(k))return viewPoint(k);let m=location.hash.match(/^#site-(\d+)$/);if(m&&+m[1]<sites.length)travel(+m[1])}
+function arrival(){let k=location.hash.slice(1);if(/^study-[0-9]+$/.test(k)&&lookouts[+k.slice(6)])return study(+k.slice(6));if(k==='junction')return travel(644);if(k==='rosemary')return travel(645);if(k==='franklin')return franklin(0);if(k==='pitwalk')return pitWalk(0);if(['bellview','lotview','pitview','varsity'].includes(k))return viewPoint(k);let m=location.hash.match(/^#site-(\d+)$/);if(m&&+m[1]<sites.length)travel(+m[1])}
 addEventListener('hashchange',arrival)
 if(typeof location!=='undefined')arrival()
 requestAnimationFrame(frame)
