@@ -1,6 +1,9 @@
 # Carolina Walk · UNC Chapel Hill
 一款非官方的校园方块漫游游戏。下载并解压项目，用支持 WebGL 2 的浏览器打开 `index.html`。游戏代码、样式和地图都在这个文件里，无需安装依赖。也可以在项目目录运行 `python3 -m http.server 8000`，访问 http://localhost:8000/ 。
 
+## 125 E Rosemary Street
+[停车楼街景](index.html#deck) 位于 Junction 北门对面。参考[开幕报道](https://chapelboro.com/news/development/chapel-hill-set-to-open-new-e-rosemary-street-parking-deck-on-monday)。七层外观和楼顶车位为近似建模，内部不可驶入。
+
 ## Innovate Carolina Junction
 [137 E Franklin](index.html#junction) 与 [136 E Rosemary](index.html#rosemary) 两端均能进入。保持初始视角向前走，可穿过整栋楼。室内楼梯、咖啡台和连接走廊按游戏操作简化，不能作为实地导航。参考 [Launch Chapel Hill 到访说明](https://www.launchchapelhill.com/location)。
 
@@ -20,7 +23,7 @@
 WASD 移动，鼠标转向，空格跳跃，C 切换视角，V 俯瞰，G 打开地图，M 搜索地点，I 查看玩法。
 
 ## 建模范围
-V12 收录 646 个地点，包含街道、广场与运动场。52 栋建筑根据照片分别调整。模型采用方块化近似，尺寸、不可见立面、植被和通行路线含推测。认楼模式会临时隐藏部分遮挡视线的树木。请勿用于实际导航。
+V12.2 收录 647 个地点，包含街道、广场与运动场。52 栋建筑根据照片分别调整。模型采用方块化近似，尺寸、不可见立面、植被和通行路线含推测。认楼模式会临时隐藏部分遮挡视线的树木。请勿用于实际导航。
 
 ## 数据与参考
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，地图数据遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
